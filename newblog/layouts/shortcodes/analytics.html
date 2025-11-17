@@ -1,0 +1,42 @@
+{{- $service := default "google" (.Get "service") -}}
+{{- $privacy := default true (.Get "privacy") -}}
+
+<!-- Analytics Integration for {{ $service }} -->
+<div class="analytics-integration" data-service="{{ $service }}" data-privacy="{{ $privacy }}" style="display: none;">
+{{- if eq $service "google" }}
+  <div class="google-analytics-config"
+       data-ga-id="{{- .Site.Params.analytics.google.id | default .Site.Params.googleAnalytics | default "" -}}"
+       data-privacy="{{ $privacy }}"></div>
+{{- else if eq $service "plausible" }}
+  <div class="plausible-analytics-config"
+       data-domain="{{- .Site.Params.analytics.plausible.domain | default .Site.Params.plausible.domain | default "" -}}"></div>
+{{- else if eq $service "fathom" }}
+  <div class="fathom-analytics-config"
+       data-site-id="{{- .Site.Params.analytics.fathom.id | default .Site.Params.fathom.id | default "" -}}"></div>
+{{- else if eq $service "mixpanel" }}
+  <div class="mixpanel-analytics-config"
+       data-token="{{- .Site.Params.analytics.mixpanel.token | default .Site.Params.mixpanel.token | default "" -}}"
+       data-privacy="{{ $privacy }}"></div>
+{{- else if eq $service "hotjar" }}
+  <div class="hotjar-analytics-config"
+       data-site-id="{{- .Site.Params.analytics.hotjar.id | default .Site.Params.hotjar.id | default "" -}}"
+       data-privacy="{{ $privacy }}"></div>
+{{- else if eq $service "clarity" }}
+  <div class="clarity-analytics-config"
+       data-project-id="{{- .Site.Params.analytics.clarity.id | default .Site.Params.clarity.id | default "" -}}"
+       data-privacy="{{ $privacy }}"></div>
+{{- end }}
+</div>
+
+<!-- Analytics Service Integration -->
+{{- if eq $service "plausible" }}
+  {{- $domain := .Site.Params.analytics.plausible.domain | default .Site.Params.plausible.domain | default "" -}}
+  {{- if $domain }}
+    <script defer data-domain="{{ $domain }}" src="https://plausible.io/js/script.js"></script>
+  {{- end }}
+{{- else if eq $service "fathom" }}
+  {{- $site_id := .Site.Params.analytics.fathom.id | default .Site.Params.fathom.id | default "" -}}
+  {{- if $site_id }}
+    <script src="https://cdn.usefathom.com/script.js" data-site="{{ $site_id }}" defer></script>
+  {{- end }}
+{{- end }}

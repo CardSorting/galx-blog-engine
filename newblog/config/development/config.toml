@@ -1,0 +1,14 @@
+baseURL = "http://localhost:4000"
+buildDrafts = true
+buildFuture = true
+buildExpired = false
+
+[params]
+  environment = "development"
+
+# Development-only features
+livereload = true
+
+# Disable production optimizations
+[minify]
+  minifyOutput = false

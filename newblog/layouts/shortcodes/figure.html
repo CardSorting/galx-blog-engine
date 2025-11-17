@@ -1,0 +1,6 @@
+<figure class="my-8">
+  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" class="w-full h-auto rounded-lg shadow-sm">
+  {{ if .Get "caption" }}
+  <figcaption class="text-sm text-gray-600 mt-2 text-center italic">{{ .Get "caption" }}</figcaption>
+  {{ end }}
+</figure>

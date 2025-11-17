@@ -1,0 +1,187 @@
+baseURL = "https://example.com/"
+languageCode = "en-us"
+title = "Editorial Blog"
+paginate = 10
+
+[markup]
+  defaultMarkdownHandler = "goldmark"
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  description = "A modern minimalist editorial blog."
+  showReadingTime = true
+
+  # Newsletter configuration
+  [params.newsletter]
+    enabled = true
+    service = "mailchimp"  # Options: mailchimp, convertkit, klaviyo, generic
+    tags = ["newsletter", "website-signup"]
+
+    # Mailchimp configuration
+    [params.newsletter.mailchimp]
+      endpoint = "https://us1.api.mailchimp.com/3.0/lists/YOUR_LIST_ID/members/"
+      api_key = "YOUR_MAILCHIMP_API_KEY"
+      list_id = "YOUR_LIST_ID"
+      gdpr_id = "gdpr_permission"
+
+    # ConvertKit configuration
+    [params.newsletter.convertkit]
+      endpoint = "https://api.convertkit.com/v3/forms/YOUR_FORM_ID/subscribe"
+      api_key = "YOUR_CONVERTKIT_API_KEY"
+
+    # Klaviyo configuration
+    [params.newsletter.klaviyo]
+      endpoint = "https://a.klaviyo.com/api/v2/list/YOUR_LIST_ID/subscribe"
+      api_key = "YOUR_KLAVIYO_API_KEY"
+      list_id = "YOUR_LIST_ID"
+
+    # Generic/EmailOctopus configuration
+    [params.newsletter.generic]
+      endpoint = "/api/newsletter/subscribe"
+      api_key = ""
+
+  # Analytics configuration for advanced tracking and telemetry
+  [params.analytics]
+    enabled = true
+    telemetry = true
+    ux_tracking = true
+
+    # Google Analytics 4 configuration
+    [params.analytics.google]
+      id = "G-XXXXXXXXXX"  # Your GA4 Measurement ID
+      enhanced_ecommerce = false
+      anonymize_ip = true
+      debug = false
+
+    # Plausible Analytics (privacy-focused, no cookies)
+    [params.analytics.plausible]
+      domain = "yourdomain.com"
+
+    # Fathom Analytics (privacy-focused, lightweight)
+    [params.analytics.fathom]
+      id = "YOUR_SITE_ID"
+
+    # Mixpanel (advanced user tracking and telemetry)
+    [params.analytics.mixpanel]
+      token = "YOUR_MIXPANEL_TOKEN"
+      debug = false
+
+    # Hotjar (UX tracking: heatmaps, recordings, feedback)
+    [params.analytics.hotjar]
+      id = "YOUR_HOTJAR_SITE_ID"
+      snapshot_enabled = true
+      feedback_enabled = true
+
+    # Microsoft Clarity (free UX analytics from Microsoft)
+    [params.analytics.clarity]
+      id = "YOUR_CLARITY_PROJECT_ID"
+
+    # Advanced tracking settings
+    [params.analytics.tracking]
+      track_scroll_depth = true
+      track_time_on_page = true
+      track_click_events = true
+      track_search_queries = true
+      track_social_interactions = true
+      track_reading_progress = true
+      track_custom_events = true
+
+[services]
+  [services.disqus]
+    shortname = ""
+  [services.googleAnalytics]
+    id = ""
+
+[minify]
+  minifyOutput = true
+
+# Image processing settings
+[imaging]
+  quality = 85
+  resampleFilter = "Lanczos"
+  anchor = "smart"
+
+# Privacy settings
+[privacy]
+  [privacy.disqus]
+    disable = false
+  [privacy.googleAnalytics]
+    anonymizeIP = true
+    disable = false
+  [privacy.instagram]
+    disable = false
+  [privacy.twitter]
+    disable = false
+    enableDNT = true
+  [privacy.vimeo]
+    disable = false
+  [privacy.youtube]
+    disable = false
+    privacyEnhanced = true
+
+# Security settings
+[security]
+  [security.exec]
+    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$']
+  [security.funcs]
+    getenv = ['^HUGO_', '^CI$']
+
+# Build settings
+[build]
+  writeStats = false
+  noJSConfigInAssets = false
+  useResourceCacheWhen = 'always'
+
+# Front matter settings
+[frontmatter]
+  date = ["date", "publishDate", "lastmod"]
+  lastmod = ["lastmod", ":git", "date", "publishDate"]
+  publishDate = ["publishDate", "date"]
+  expiryDate = ["expiryDate"]
+
+# Content processing
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      attribute = true
+    [markup.goldmark.renderer]
+      hardWraps = false
+      unsafe = true
+      xhtml = false
+
+# Output formats
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  section = ["HTML", "RSS", "JSON"]
+  taxonomy = ["HTML", "RSS", "JSON"]
+  term = ["HTML", "RSS", "JSON"]
+
+# Related content
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 50

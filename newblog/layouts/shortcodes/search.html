@@ -1,0 +1,376 @@
+<div class="search-container max-w-4xl mx-auto px-4 py-8">
+  <div class="mb-8">
+    <div class="relative">
+      <input type="text"
+             id="search-input"
+             placeholder="Search articles, posts, and content..."
+             class="w-full px-4 py-3 pr-12 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
+             autocomplete="off">
+      <button id="search-clear" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 opacity-0 transition-opacity">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="flex items-center justify-between mt-4 text-sm text-gray-600">
+      <span id="search-results-count">Ready to search</span>
+      <div class="flex items-center space-x-4">
+        <span id="search-time"></span>
+        <button id="search-sort-relevance" class="text-blue-600 hover:text-blue-800">Most Relevant</button>
+        <button id="search-sort-date" class="text-gray-600 hover:text-gray-400">Most Recent</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="search-results" class="space-y-6"></div>
+
+  <div id="search-no-results" class="hidden text-center py-16">
+    <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+    <h3 class="text-xl font-medium text-gray-900 mb-2">No results found</h3>
+    <p class="text-gray-500">Try adjusting your search terms or browse our latest posts below.</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {{ range first 3 .Site.RegularPages }}
+      <article class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+        <div class="p-6">
+          <h3 class="text-lg font-semibold mb-2">
+            <a href="{{ .RelPermalink }}" class="hover:text-blue-600">{{ .Title }}</a>
+          </h3>
+          <p class="text-gray-600 text-sm">{{ .Summary | truncate 100 }}</p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Fuse.js search implementation
+  class SearchEngine {
+    constructor() {
+      this.fuse = null;
+      this.searchData = [];
+      this.isInitialized = false;
+    }
+
+    async initialize() {
+      if (this.isInitialized) return;
+
+      try {
+        // Load search index
+        const response = await fetch('/search-index.json');
+        if (!response.ok) throw new Error('Search index not found');
+
+        this.searchData = await response.json();
+
+        // Initialize Fuse
+        const options = {
+          keys: [
+            { name: 'title', weight: 0.4 },
+            { name: 'content', weight: 0.3 },
+            { name: 'tags', weight: 0.2 },
+            { name: 'categories', weight: 0.1 }
+          ],
+          includeScore: true,
+          includeMatches: true,
+          threshold: 0.3,
+          ignoreLocation: true,
+          useExtendedSearch: true
+        };
+
+        this.fuse = new Fuse(this.searchData, options);
+        this.isInitialized = true;
+      } catch (error) {
+        console.error('Search initialization failed:', error);
+        this.showFallbackMessage();
+      }
+    }
+
+    search(query) {
+      if (!this.isInitialized || !this.fuse) return [];
+
+      const startTime = performance.now();
+      const results = this.fuse.search(query);
+      const endTime = performance.now();
+
+      return { results, time: endTime - startTime };
+    }
+
+    showFallbackMessage() {
+      const container = document.getElementById('search-results');
+      container.innerHTML = `
+        <div class="text-center py-8">
+          <p class="text-gray-500">Search functionality is currently unavailable.</p>
+          <p class="text-sm text-gray-400 mt-2">Please try again later or use our navigation menu.</p>
+        </div>
+      `;
+    }
+  }
+
+  // Search UI controller
+  class SearchUI {
+    constructor() {
+      this.searchEngine = new SearchEngine();
+      this.currentQuery = '';
+      this.currentSort = 'relevance';
+      this.debounceTimer = null;
+
+      this.initializeElements();
+      this.bindEvents();
+    }
+
+    initializeElements() {
+      this.input = document.getElementById('search-input');
+      this.clearBtn = document.getElementById('search-clear');
+      this.resultsContainer = document.getElementById('search-results');
+      this.resultsCount = document.getElementById('search-results-count');
+      this.searchTime = document.getElementById('search-time');
+      this.noResults = document.getElementById('search-no-results');
+      this.sortButtons = {
+        relevance: document.getElementById('search-sort-relevance'),
+        date: document.getElementById('search-sort-date')
+      };
+    }
+
+    bindEvents() {
+      // Input events
+      this.input.addEventListener('input', (e) => {
+        this.handleInput(e.target.value);
+      });
+
+      this.input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          this.clearSearch();
+        }
+      });
+
+      // Clear button
+      this.clearBtn.addEventListener('click', () => {
+        this.clearSearch();
+      });
+
+      // Sort buttons
+      Object.keys(this.sortButtons).forEach(sortType => {
+        this.sortButtons[sortType].addEventListener('click', () => {
+          this.setSort(sortType);
+        });
+      });
+
+      // Focus management
+      this.input.addEventListener('focus', () => {
+        document.body.classList.add('search-focused');
+      });
+
+      this.input.addEventListener('blur', () => {
+        setTimeout(() => {
+          document.body.classList.remove('search-focused');
+        }, 100);
+      });
+    }
+
+    async handleInput(query) {
+      this.currentQuery = query.trim();
+
+      // Clear previous timer
+      if (this.debounceTimer) {
+        clearTimeout(this.debounceTimer);
+      }
+
+      if (this.currentQuery.length < 2) {
+        this.clearResults();
+        return;
+      }
+
+      // Debounce search
+      this.debounceTimer = setTimeout(async () => {
+        await this.performSearch();
+      }, 300);
+    }
+
+    async performSearch() {
+      if (!this.currentQuery) return;
+
+      // Show loading state
+      this.resultsCount.textContent = 'Searching...';
+      this.resultsContainer.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div></div>';
+
+      try {
+        // Initialize search engine if needed
+        await this.searchEngine.initialize();
+
+        // Perform search
+        const { results, time } = this.searchEngine.search(this.currentQuery);
+
+        // Sort results
+        const sortedResults = this.sortResults(results);
+
+        // Display results
+        this.displayResults(sortedResults, time);
+
+        // Update URL
+        this.updateURL();
+
+      } catch (error) {
+        console.error('Search failed:', error);
+        this.showError();
+      }
+    }
+
+    sortResults(results) {
+      return results.sort((a, b) => {
+        if (this.currentSort === 'date') {
+          return new Date(b.item.date) - new Date(a.item.date);
+        }
+        return a.score - b.score; // relevance (lower score = better match)
+      });
+    }
+
+    displayResults(results, searchTime) {
+      if (results.length === 0) {
+        this.showNoResults();
+        return;
+      }
+
+      // Update count and time
+      this.resultsCount.textContent = `Found ${results.length} result${results.length !== 1 ? 's' : ''}`;
+      this.searchTime.textContent = `in ${searchTime.toFixed(2)}ms`;
+
+      // Show clear button
+      this.clearBtn.style.opacity = '1';
+
+      // Render results
+      const html = results.map(result => this.renderResult(result)).join('');
+      this.resultsContainer.innerHTML = html;
+      this.noResults.classList.add('hidden');
+    }
+
+    renderResult(result) {
+      const item = result.item;
+      const score = Math.round((1 - result.score) * 100);
+
+      return `
+        <article class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between mb-2">
+            <a href="${item.url}" class="text-xl font-semibold text-blue-600 hover:text-blue-800">${item.title}</a>
+            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">${score}% match</span>
+          </div>
+
+          <p class="text-gray-600 mb-3 line-clamp-2">${item.excerpt}</p>
+
+          <div class="flex items-center justify-between text-sm text-gray-500">
+            <div class="flex items-center space-x-4">
+              <time datetime="${item.date}">${new Date(item.date).toLocaleDateString()}</time>
+              ${item.readingTime ? `<span>${item.readingTime} min read</span>` : ''}
+            </div>
+
+            ${item.tags && item.tags.length > 0 ? `
+              <div class="flex flex-wrap gap-1">
+                ${item.tags.map(tag => `<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">${tag}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    showNoResults() {
+      this.resultsCount.textContent = 'No results found';
+      this.searchTime.textContent = '';
+      this.noResults.classList.remove('hidden');
+      this.clearBtn.style.opacity = '0';
+    }
+
+    showError() {
+      this.resultsCount.textContent = 'Search error - please try again';
+      this.searchTime.textContent = '';
+      this.resultsContainer.innerHTML = '<div class="text-center py-8 text-red-600">Search temporarily unavailable</div>';
+    }
+
+    clearResults() {
+      this.resultsCount.textContent = 'Ready to search';
+      this.searchTime.textContent = '';
+      this.resultsContainer.innerHTML = '';
+      this.noResults.classList.add('hidden');
+      this.clearBtn.style.opacity = '0';
+    }
+
+    clearSearch() {
+      this.input.value = '';
+      this.currentQuery = '';
+      this.clearResults();
+      this.input.focus();
+      this.updateURL('');
+    }
+
+    setSort(sortType) {
+      this.currentSort = sortType;
+
+      // Update button styles
+      Object.keys(this.sortButtons).forEach(type => {
+        const btn = this.sortButtons[type];
+        if (type === sortType) {
+          btn.classList.remove('text-gray-600', 'hover:text-gray-400');
+          btn.classList.add('text-blue-600', 'hover:text-blue-800');
+        } else {
+          btn.classList.remove('text-blue-600', 'hover:text-blue-800');
+          btn.classList.add('text-gray-600', 'hover:text-gray-400');
+        }
+      });
+
+      // Re-search if we have a query
+      if (this.currentQuery) {
+        this.performSearch();
+      }
+    }
+
+    updateURL(query = this.currentQuery) {
+      const url = new URL(window.location);
+      if (query) {
+        url.searchParams.set('q', query);
+      } else {
+        url.searchParams.delete('q');
+      }
+
+      // Update URL without triggering navigation
+      window.history.replaceState(null, '', url.toString());
+    }
+
+    // Initialize from URL parameters
+    initializeFromURL() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get('q');
+      if (query) {
+        this.input.value = query;
+        this.handleInput(query);
+      }
+    }
+  }
+
+  // Initialize search when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchUI = new SearchUI();
+      searchUI.initializeFromURL();
+    });
+  } else {
+    const searchUI = new SearchUI();
+    searchUI.initializeFromURL();
+  }
+})();
+</script>
+
+<style>
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.search-focused #search-input {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+</style>

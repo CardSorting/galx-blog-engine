@@ -1,0 +1,94 @@
+baseURL = "http://localhost"
+languageCode = "en-us"
+title = "Editorial Blog"
+theme = ""
+
+[pagination]
+  pagerSize = 10
+
+# Hugo version requirement
+min_version = "0.100.0"
+
+# Site metadata
+[params]
+  description = "A modern editorial blog built with Hugo"
+  author = "Editorial Team"
+  showReadingTime = true
+  showWordCount = true
+  showDate = true
+  dateFormat = "2006-01-02"
+  logo = "/images/logo.png"
+  favicon = "/favicon.ico"
+
+  # Social media
+  twitterHandle = "@editorialblog"
+  githubHandle = "editorialblog"
+  linkedinHandle = "company/editorialblog"
+
+  # Analytics (configured per environment)
+  googleAnalytics = ""
+  plausibleAnalytics = ""
+
+  # Features
+  enableComments = false
+  enableSearch = false
+  enableTOC = true
+  enableSocialShare = true
+  enableNewsletter = false
+
+  # Performance
+  enableServiceWorker = true
+  enableLazyLoading = true
+  enablePreload = true
+
+# Content processing
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      autoHeadingIDType = "github"
+      attribute = true
+    [markup.goldmark.renderer]
+      hardWraps = false
+      unsafe = true
+      xhtml = false
+
+# Taxonomies
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  author = "authors"
+
+# Output formats
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  section = ["HTML", "RSS", "JSON"]
+  taxonomy = ["HTML", "RSS", "JSON"]
+  term = ["HTML", "RSS", "JSON"]
+
+# Related content
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 50
+
+# Image processing
+[imaging]
+  quality = 85
+  resampleFilter = "Lanczos"
+  anchor = "Smart"

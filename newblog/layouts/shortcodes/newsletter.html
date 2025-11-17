@@ -1,0 +1,164 @@
+{{- $service := default "generic" (.Get "service") -}}
+{{- $list := default "" (.Get "list") -}}
+{{- $title := default "Subscribe to our newsletter" (.Get "title") -}}
+{{- $description := default "Get the latest posts delivered right to your inbox." (.Get "description") -}}
+{{- $button_text := default "Subscribe" (.Get "button") -}}
+{{- $privacy_text := default "We respect your privacy. Unsubscribe at any time." (.Get "privacy") -}}
+
+<div class="newsletter-widget bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 my-8 border border-blue-100"
+     data-service="{{ $service }}"
+     data-endpoint="{{- if eq $service "mailchimp" -}}{{- .Site.Params.newsletter.mailchimp.endpoint | default "" -}}{{- else if eq $service "convertkit" -}}{{- .Site.Params.newsletter.convertkit.endpoint | default "" -}}{{- else if eq $service "klaviyo" -}}{{- .Site.Params.newsletter.klaviyo.endpoint | default "" -}}{{- else -}}{{- .Site.Params.newsletter.endpoint | default "" -}}{{- end -}}"
+     data-api-key="{{- if eq $service "mailchimp" -}}{{- .Site.Params.newsletter.mailchimp.api_key | default "" -}}{{- else if eq $service "convertkit" -}}{{- .Site.Params.newsletter.convertkit.api_key | default "" -}}{{- else if eq $service "klaviyo" -}}{{- .Site.Params.newsletter.klaviyo.api_key | default "" -}}{{- else -}}{{- .Site.Params.newsletter.api_key | default "" -}}{{- end -}}"
+     data-list-id="{{- if eq $service "mailchimp" -}}{{- $list | default .Site.Params.newsletter.mailchimp.list_id | default "" -}}{{- else if eq $service "klaviyo" -}}{{- $list | default .Site.Params.newsletter.klaviyo.list_id | default "" -}}{{- else -}}{{- $list -}}{{- end -}}">
+  <div class="text-center">
+    <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ $title }}</h3>
+    <p class="text-gray-600 mb-6">{{ $description }}</p>
+
+    <form class="newsletter-form max-w-md mx-auto space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email address"
+          class="newsletter-email flex-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+          required
+        >
+        <button
+          type="submit"
+          class="newsletter-submit px-6 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {{ $button_text }}
+        </button>
+      </div>
+
+      <div class="newsletter-message text-sm text-gray-600 hidden"></div>
+
+      <p class="text-xs text-gray-500">{{ $privacy_text }}</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  function initNewsletterWidget(widget) {
+    const form = widget.querySelector('.newsletter-form');
+    const emailInput = widget.querySelector('.newsletter-email');
+    const submitBtn = widget.querySelector('.newsletter-submit');
+    const messageDiv = widget.querySelector('.newsletter-message');
+
+    const service = widget.dataset.service;
+    const endpoint = widget.dataset.endpoint;
+    const apiKey = widget.dataset.apiKey;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = emailInput.value.trim();
+
+      if (!email) return;
+
+      // Disable button and show loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Subscribing...';
+
+      // Hide any previous messages
+      messageDiv.className = 'newsletter-message text-sm hidden';
+
+      // Handle different service integrations
+      handleSubscription(email, service, endpoint, apiKey, submitBtn, messageDiv);
+    });
+  }
+
+  function handleSubscription(email, service, endpoint, apiKey, submitBtn, messageDiv) {
+    let url = endpoint;
+    let data = {};
+    let headers = { 'Content-Type': 'application/json' };
+
+    switch (service) {
+      case 'mailchimp':
+        url = url || `https://YOUR_DC.api.mailchimp.com/3.0/lists/YOUR_LIST_ID/members/`;
+        data = {
+          email_address: email,
+          status: 'subscribed',
+          tags: ['newsletter']
+        };
+        if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
+        break;
+
+      case 'convertkit':
+        url = url || 'https://api.convertkit.com/v3/forms/YOUR_FORM_ID/subscribe';
+        data = {
+          api_key: apiKey || 'YOUR_CONVERTKIT_API_KEY',
+          email: email,
+          tags: []
+        };
+        break;
+
+      case 'klaviyo':
+        url = url || 'https://a.klaviyo.com/api/v2/list/YOUR_LIST_ID/subscribe';
+        data = {
+          profiles: [{
+            email: email,
+            properties: {
+              source: 'website_newsletter',
+              signup_date: new Date().toISOString()
+            }
+          }]
+        };
+        if (apiKey) headers['api-key'] = apiKey;
+        break;
+
+      default: // Generic/fallback
+        url = url || '/api/newsletter/subscribe';
+        data = {
+          email: email,
+          source: 'website',
+          timestamp: new Date().toISOString()
+        };
+    }
+
+    fetch(url, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (service === 'mailchimp' && data.id) {
+        showMessage(messageDiv, 'Thank you for subscribing!', 'success');
+      } else if (service === 'convertkit' && data.subscription) {
+        showMessage(messageDiv, 'Thank you for subscribing!', 'success');
+      } else if (service === 'klaviyo' || data.success) {
+        showMessage(messageDiv, 'Thank you for subscribing!', 'success');
+      } else if (data.title === 'Member Exists') {
+        showMessage(messageDiv, 'You\'re already subscribed!', 'info');
+      } else {
+        throw new Error('Subscription failed');
+      }
+    })
+    .catch(error => {
+      console.error(service + ' error:', error);
+      showMessage(messageDiv, 'Subscription failed. Please try again.', 'error');
+    })
+    .finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Subscribe';
+    });
+  }
+
+  function showMessage(messageDiv, message, type) {
+    messageDiv.textContent = message;
+    messageDiv.className = `newsletter-message text-sm ${type === 'success' ? 'text-green-600' : type === 'info' ? 'text-blue-600' : 'text-red-600'}`;
+  }
+
+  // Initialize all newsletter widgets on the page
+  document.querySelectorAll('.newsletter-widget').forEach(initNewsletterWidget);
+
+  // Support for dynamic content loading
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.newsletter-widget').forEach(initNewsletterWidget);
+  });
+})();
+</script>

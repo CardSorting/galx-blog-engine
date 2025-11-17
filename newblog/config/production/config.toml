@@ -1,0 +1,57 @@
+baseURL = "https://example.com"
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[params]
+  environment = "production"
+  googleAnalytics = "GA_MEASUREMENT_ID"
+  plausibleAnalytics = "editorialblog.com"
+
+  # Enable production features
+  enableComments = true
+  enableSearch = true
+  enableNewsletter = true
+
+# Enable production optimizations
+[minify]
+  minifyOutput = true
+
+# Security headers (via deployment platform)
+
+# Privacy settings for production
+[privacy]
+  [privacy.disqus]
+    disable = false
+  [privacy.googleAnalytics]
+    anonymizeIP = true
+    disable = false
+    respectDoNotTrack = true
+  [privacy.instagram]
+    disable = false
+  [privacy.twitter]
+    disable = false
+    enableDNT = true
+  [privacy.vimeo]
+    disable = false
+  [privacy.youtube]
+    disable = false
+    privacyEnhanced = true
+
+# Enable git info for lastmod dates
+enableGitInfo = true
+
+# Performance optimizations
+[build]
+  writeStats = false
+  noJSConfigInAssets = false
+  useResourceCacheWhen = 'always'
+
+# Enable build optimizations
+[caches]
+  [caches.getjson]
+    dir = ":cacheDir/:project"
+    maxAge = "10m"
+  [caches.getcsv]
+    dir = ":cacheDir/:project"
+    maxAge = "10m"

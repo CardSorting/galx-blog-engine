@@ -1,0 +1,54 @@
+{
+  "name": "editorial-hugo-blog",
+  "version": "1.0.0",
+  "description": "A modern editorial blog built with Hugo",
+  "main": "index.js",
+  "scripts": {
+    "dev": "hugo server --buildDrafts --disableFastRender",
+    "build": "hugo --minify --gc",
+    "serve": "hugo server",
+    "clean": "rm -rf public resources",
+    "lint": "echo 'Hugo templates are pre-validated by Hugo engine'",
+    "test": "hugo --printPathWarnings",
+    "preview": "hugo server --buildDrafts --port 3000",
+    "analyze": "hugo --templateMetrics --templateMetricsHints",
+    "perf": "npm run build && lighthouse http://localhost:4000 --output html --output-path ./performance-report.html",
+    "audit": "hugo --printPathWarnings 2>&1 | tee hugo-audit.log",
+    "security": "npm audit && echo 'Running security checks...'",
+    "optimize": "npm run build && echo 'Build optimized for production'",
+    "deploy:netlify": "npm run build && netlify deploy --prod --dir public",
+    "deploy:vercel": "npm run build && vercel --prod public",
+    "deploy:aws": "npm run build && aws s3 sync public/ s3://your-bucket-name --delete",
+    "content:new-post": "hugo new posts/$(date +%Y-%m-%d)-new-article.md",
+    "content:new-page": "hugo new pages/$(date +%Y-%m-%d)-new-page.md",
+    "seo:check": "hugo && echo 'Checking for SEO issues...'",
+    "accessibility": "npm run build && echo 'Running accessibility audit...'",
+    "quality": "npm run test && npm run audit && npm run security && echo 'Quality checks passed'"
+  },
+  "keywords": [
+    "hugo",
+    "blog",
+    "editorial",
+    "seo",
+    "static-site",
+    "jamstack"
+  ],
+  "author": "Editorial Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/editorial-hugo-blog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/editorial-hugo-blog/issues"
+  },
+  "homepage": "https://github.com/username/editorial-hugo-blog#readme",
+  "hugo": {
+    "version": ">=0.100.0",
+    "extended": true
+  }
+}

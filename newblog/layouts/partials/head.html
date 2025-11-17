@@ -1,0 +1,205 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ .Title }}{{ if not (strings.HasSuffix .Title .Site.Title) }} | {{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta name="author" content="{{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $author }}{{ end }}">
+<meta name="keywords" content="{{ if .Params.tags }}{{ range $i, $tag := .Params.tags }}{{ if $i }}, {{ end }}{{ $tag }}{{ end }}{{ end }}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<!-- Language and locale -->
+<meta name="language" content="{{ .Site.Language.LanguageCode }}">
+{{ if .Params.categories }}
+<meta name="article:section" content="{{ range $i, $category := .Params.categories }}{{ if $i }}, {{ end }}{{ $category }}{{ end }}">
+{{ end }}
+{{ if .PublishDate }}
+<meta name="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ end }}
+{{ if .Lastmod }}
+<meta name="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ end }}
+
+<!-- DNS prefetch -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+
+<!-- Preconnect to external domains -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ .Permalink }}">
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+<!-- OpenGraph / Facebook -->
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+{{ if .Params.featured_image }}
+<meta property="og:image" content="{{ .Params.featured_image | absURL }}">
+{{ end }}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@editorialblog">
+<meta name="twitter:creator" content="@editorialteam">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+{{ if .Params.featured_image }}
+<meta name="twitter:image" content="{{ .Params.featured_image | absURL }}">
+<meta name="twitter:image:alt" content="{{ .Title }}">
+{{ end }}
+
+<!-- RSS -->
+<link href="{{ "/index.xml" | relURL }}" rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}">
+
+<!-- JSON Feed -->
+<link href="{{ "/index.json" | relURL }}" rel="alternate" type="application/feed+json" title="{{ .Site.Title }}">
+
+<!-- Theme color -->
+<meta name="theme-color" content="#ffffff">
+
+<!-- Security headers -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-XSS-Protection" content="1; mode=block">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Content Security Policy -->
+{{ if eq .Site.Params.environment "production" }}
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com https://cdn.mxpnl.com https://www.clarity.ms;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src 'self' https://fonts.gstatic.com;
+  img-src 'self' data: https:;
+  connect-src 'self' https://plausible.io https://www.google-analytics.com https://api-js.mixpanel.com https://api.mixpanel.com https://www.clarity.ms;
+  frame-src https://www.youtube.com https://www.youtube-nocookie.com;
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  upgrade-insecure-requests;
+">
+{{ end }}
+
+<!-- TailwindCSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Main CSS -->
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.Permalink }}"
+      integrity="{{ if $css.Data.Integrity }}{{ $css.Data.Integrity }}{{ end }}"
+      crossorigin="anonymous"
+      {{ if eq .Site.Params.environment "production" }}preload{{ end }}>
+
+<!-- Main JavaScript -->
+{{ $js := resources.Get "js/script.js" | minify | fingerprint }}
+<script src="{{ $js.Permalink }}"
+        integrity="{{ if $js.Data.Integrity }}{{ $js.Data.Integrity }}{{ end }}"
+        crossorigin="anonymous"
+        defer></script>
+
+<!-- Google Analytics 4 -->
+{{ if and (.Site.Params.analytics.google.id) (ne .Site.Params.environment "development") (not (strings.HasPrefix .Site.Params.analytics.google.id "G-XXXXX")) }}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.analytics.google.id }}"></script>
+<script type="text/javascript">
+// @ts-nocheck
+  var googleId = "{{ .Site.Params.analytics.google.id }}";
+  var anonymizeIp = "{{ if .Site.Params.analytics.google.anonymize_ip }}true{{ else }}false{{ end }}";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', googleId, {
+    'custom_map': {'dimension1': 'page_location'}
+  });
+  gtag('config', googleId, {
+    'send_page_view': true
+  });
+  gtag('config', googleId, {
+    'anonymize_ip': anonymizeIp
+  });
+</script>
+{{ end }}
+
+<!-- Mixpanel Analytics -->
+{{ if and (.Site.Params.analytics.mixpanel.token) (ne .Site.Params.analytics.mixpanel.token "YOUR_MIXPANEL_TOKEN") }}
+<script src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"></script>
+<script type="text/javascript">
+// @ts-nocheck
+  var mixpanelToken = "{{ .Site.Params.analytics.mixpanel.token }}";
+  var mixpanelDebug = "{{ if .Site.Params.analytics.mixpanel.debug }}true{{ else }}false{{ end }}";
+  (function() {
+    mixpanel.init(mixpanelToken, {
+      debug: mixpanelDebug,
+      track_pageview: true,
+      persistence: 'localStorage'
+    });
+  })();
+</script>
+{{ end }}
+
+<!-- Hotjar UX Tracking -->
+{{ if and (.Site.Params.analytics.hotjar.id) (ne .Site.Params.analytics.hotjar.id "YOUR_HOTJAR_SITE_ID") }}
+<script type="text/javascript">
+// @ts-nocheck
+  var hotjarId = "{{ .Site.Params.analytics.hotjar.id }}";
+  (function(h,o,t,j,a,r){
+      h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+      h._hjSettings={hjid:hotjarId,hjsv:6};
+      a=o.getElementsByTagName('head')[0];
+      r=o.createElement('script');r.async=1;
+      r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+      a.appendChild(r);
+  })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+{{ end }}
+
+<!-- Microsoft Clarity -->
+{{ if and (.Site.Params.analytics.clarity.id) (ne .Site.Params.analytics.clarity.id "YOUR_CLARITY_PROJECT_ID") }}
+<script type="text/javascript">
+// @ts-nocheck
+  var clarityId = "{{ .Site.Params.analytics.clarity.id }}";
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", clarityId);
+</script>
+{{ end }}
+
+<!-- Service Worker -->
+{{ if and (.Site.Params.enableServiceWorker) (.IsHome) (ne .Site.Params.environment "development") }}
+{{ $sw := resources.Get "js/service-worker.js" | minify | fingerprint }}
+<script type="text/javascript">
+// @ts-nocheck
+  var swUrl = "{{ $sw.Permalink }}";
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register(swUrl)
+        .then(function(registration) {
+          console.log('ServiceWorker registered successfully');
+          // Handle updates
+          registration.addEventListener('updatefound', function() {
+            const newWorker = registration.installing;
+            if (newWorker) {
+              newWorker.addEventListener('statechange', function() {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  // New version available
+                  if (confirm('New version available! Reload to update?')) {
+                    window.location.reload();
+                  }
+                }
+              });
+            }
+          });
+        })
+        .catch(function(err) {
+          console.log('ServiceWorker registration failed:', err);
+        });
+    });
+  }
+</script>
+{{ end }}

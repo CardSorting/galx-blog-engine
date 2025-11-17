@@ -1,0 +1,14 @@
+<div class="my-8">
+  <div class="aspect-w-16 aspect-h-9">
+    <iframe
+      src="https://www.youtube.com/embed/{{ .Get "id" }}{{ if .Get "playlist" }}?list={{ .Get "playlist" }}{{ end }}"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      class="w-full h-full rounded-lg shadow-sm">
+    </iframe>
+  </div>
+  {{ if .Get "title" }}
+  <p class="text-sm text-gray-600 mt-2 text-center">{{ .Get "title" }}</p>
+  {{ end }}
+</div>
