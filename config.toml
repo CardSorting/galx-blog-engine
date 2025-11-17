@@ -1,6 +1,6 @@
-baseURL = "https://example.com/"
+baseURL = "https://galx.ai/"
 languageCode = "en-us"
-title = "Editorial Blog"
+title = "GAL-X"
 paginate = 10
 
 [markup]
@@ -16,7 +16,7 @@ paginate = 10
   home = ["HTML", "RSS", "JSON"]
 
 [params]
-  description = "A modern minimalist editorial blog."
+  description = "Tech insights and innovation coverage from GAL-X."
   showReadingTime = true
 
   # Newsletter configuration

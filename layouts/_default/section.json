@@ -1,0 +1,12 @@
+{
+  "type": "section",
+  "title": "{{ .Title }}",
+  "description": "{{ .Description }}",
+  "url": "{{ .Permalink }}",
+  "posts": [],
+  "meta": {
+    "total_posts": {{ len .Pages }},
+    "section": "{{ .Section }}",
+    "kind": "{{ .Kind }}"
+  }
+}

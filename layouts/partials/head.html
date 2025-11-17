@@ -24,6 +24,9 @@
 <!-- Preconnect to external domains -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <!-- Canonical URL -->
 <link rel="canonical" href="{{ .Permalink }}">
 
@@ -42,8 +45,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@editorialblog">
-<meta name="twitter:creator" content="@editorialteam">
+<meta name="twitter:site" content="@galxai">
+<meta name="twitter:creator" content="@galxai">
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 {{ if .Params.featured_image }}

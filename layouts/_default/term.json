@@ -1,0 +1,15 @@
+{
+  "type": "term",
+  "title": "{{ .Title }}",
+  "description": "{{ .Description }}",
+  "url": "{{ .Permalink }}",
+  "term": "{{ .Data.Term }}",
+  "taxonomy": "{{ .Data.Plural | default .Data.Singular }}",
+  "posts": [],
+  "meta": {
+    "total_posts": {{ len .Pages }},
+    "term_name": "{{ .Data.Term }}",
+    "taxonomy_type": "{{ .Data.Plural | default .Data.Singular }}",
+    "kind": "{{ .Kind }}"
+  }
+}

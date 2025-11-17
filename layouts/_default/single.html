@@ -1,42 +1,67 @@
 {{ define "main" }}
-<article class="max-w-4xl mx-auto px-4 py-8">
-  <header class="mb-8">
-    <h1 class="text-4xl font-bold mb-4">{{ .Title }}</h1>
-    <div class="text-gray-600 mb-6">
-      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2025" }}</time>
-      {{ if .Params.readingTime }}
-        · {{ .ReadingTime }} min read
-      {{ end }}
-      {{ if .Params.authors }}
-        · By {{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $author }}{{ end }}
-      {{ end }}
+<article class="max-w-4xl mx-auto px-4 py-12">
+  <header class="mb-12">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex flex-col space-y-4">
+        {{ if .Params.categories }}
+        <div class="flex items-center space-x-2">
+          {{ range .Params.categories }}
+          <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="category-link font-medium uppercase text-sm tracking-wide">
+            {{ . }}
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+        <h1 class="text-balance">{{ .Title }}</h1>
+        <div class="flex items-center space-x-2 text-gray-500">
+          <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" class="font-medium">{{ .Date.Format "January 2, 2006" }}</time>
+          {{ if .Params.readingTime }}
+            <span>·</span>
+            <span>{{ .ReadingTime }} min read</span>
+          {{ end }}
+          {{ if .Params.authors }}
+            <span>·</span>
+            <span>By {{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $author }}{{ end }}</span>
+          {{ end }}
+        </div>
+      </div>
     </div>
     {{ if .Params.featured_image }}
-    <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-64 object-cover rounded-lg mb-6">
+    <div class="mb-8">
+      <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-96 object-cover rounded-lg shadow-sm">
+    </div>
+    {{ end }}
+    {{ if .Description }}
+    <p class="text-xl text-gray-600 leading-relaxed mb-8 font-medium">{{ .Description }}</p>
     {{ end }}
   </header>
 
-  <div class="prose prose-lg max-w-none">
+  <div class="prose">
     {{ .Content }}
   </div>
 
-  <footer class="mt-12 pt-8 border-t border-gray-200">
-    {{ if .Params.tags }}
-    <div class="mb-4">
-      <span class="text-sm font-medium text-gray-500">Tags:</span>
-      {{ range .Params.tags }}
-        <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="inline-block bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm mr-2 mb-2 hover:bg-gray-200">{{ . }}</a>
+  <footer class="mt-16 pt-12 border-t border-gray-200">
+    <div class="flex flex-col space-y-6">
+      {{ if .Params.tags }}
+      <div>
+        <span class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3 block">Tags</span>
+        <div class="flex flex-wrap gap-2">
+          {{ range .Params.tags }}
+          <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="tag-link">
+            {{ . }}
+          </a>
+          {{ end }}
+        </div>
+      </div>
       {{ end }}
+
+      <div class="flex justify-between items-center pt-6">
+        <a href="{{ "/posts" | relURL }}" class="btn-secondary">
+          ← Back to Stories
+        </a>
+        <!-- Social sharing could go here -->
+      </div>
     </div>
-    {{ end }}
-    {{ if .Params.categories }}
-    <div>
-      <span class="text-sm font-medium text-gray-500">Categories:</span>
-      {{ range .Params.categories }}
-        <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="inline-block bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm mr-2 mb-2 hover:bg-blue-200">{{ . }}</a>
-      {{ end }}
-    </div>
-    {{ end }}
   </footer>
 </article>
 {{ end }}

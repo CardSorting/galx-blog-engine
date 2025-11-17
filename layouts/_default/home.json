@@ -1,0 +1,13 @@
+{
+  "type": "website",
+  "title": "{{ .Site.Title }}",
+  "description": "{{ .Site.Params.description }}",
+  "url": "{{ .Site.BaseURL }}",
+  "author": "GAL-X",
+  "posts": [],
+  "meta": {
+    "total_posts": {{ len .Site.RegularPages }},
+    "site_title": "{{ .Site.Title }}",
+    "baseURL": "{{ .Site.BaseURL }}"
+  }
+}
