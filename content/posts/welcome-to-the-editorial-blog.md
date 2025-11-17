@@ -1,19 +1,19 @@
 ---
-title: "Welcome to the Editorial Blog - Modern Publishing with Hugo"
-date: 2025-11-17T08:54:13-07:00
-description: "Discover our editorial blog built with Hugo - fast, SEO-optimized, and designed for professional content creators. Learn about modern blogging best practices."
+title: "Welcome to the Editorial Blog"
+description: "Introducing GAL-X, an independent technology journalism publication"
+date: 2024-01-15
 draft: false
-tags: ["welcome", "editorial", "hugo", "blogging", "SEO", "content-management", "static-site"]
-categories: ["editorial"]
-authors: ["Editorial Team"]
-featured_image: ""
+author: "sarah-chen"
+type: "posts"
+tags: ["blogging", "content-management", "hugo", "welcome", "editorial"]
+categories: ["Editorial"]
 ---
 
-# Welcome to Our Editorial Blog: Modern Publishing Excellence
+# Welcome to GAL-X: Modern Tech Publishing Excellence
 
 We're thrilled to introduce our comprehensive editorial blog built with Hugo, the world's fastest static site generator. Designed specifically for professional content creators, editorial teams, and modern publishers seeking optimal performance and SEO.
 
-## Why Choose Our Editorial Blog Platform
+## Why Choose Our GAL-X Platform
 
 Our Hugo-powered editorial blog delivers exceptional performance and user experience:
 
@@ -50,7 +50,7 @@ Each editorial piece supports comprehensive metadata including:
 - **Keyword Organization**: Semantic tagging for content discovery
 - **Content Categorization**: Hierarchical organization for editorial workflows
 
-## Editorial Workflow Excellence
+## GAL-X Workflow Excellence
 
 Built for editorial teams requiring sophisticated publishing workflows:
 
@@ -72,8 +72,8 @@ Our Hugo editorial platform meets modern web standards:
 
 Join thousands of content creators who have chosen our editorial platform for professional publishing excellence. Experience the future of blogging with Hugo's powerful static site generation technology.
 
-{{< newsletter service="mailchimp" title="Stay Updated with Editorial Excellence" description="Get the latest insights on modern publishing, SEO best practices, and content strategy delivered to your inbox weekly." button="Subscribe to Updates" >}}
+{{< newsletter service="mailchimp" title="Stay Updated with GAL-X Excellence" description="Get the latest insights on modern publishing, SEO best practices, and content strategy delivered to your inbox weekly." button="Subscribe to Updates" >}}
 
 Ready to start publishing? Create your first post with our enterprise-grade editorial platform. Each piece gets professional metadata, SEO optimization, and global distribution through our CDN infrastructure.
 
-*Hugo Editorial Blog - Where Professional Content Meets Technical Excellence.*
+*Hugo GAL-X Blog - Where Professional Content Meets Technical Excellence.*

@@ -1,6 +1,6 @@
 baseURL = "http://localhost"
 languageCode = "en-us"
-title = "Editorial Blog"
+title = "GAL-X"
 theme = ""
 
 [pagination]
@@ -12,7 +12,7 @@ min_version = "0.100.0"
 # Site metadata
 [params]
   description = "A modern editorial blog built with Hugo"
-  author = "Editorial Team"
+  author = "GAL-X Team"
   showReadingTime = true
   showWordCount = true
   showDate = true

@@ -1,0 +1,15 @@
+{
+  "type": "term",
+  "title": "GAL-X Team",
+  "description": "",
+  "url": "http://localhost:1313/authors/gal-x-team/",
+  "term": "GAL-X Team",
+  "taxonomy": "authors",
+  "posts": [],
+  "meta": {
+    "total_posts": 1,
+    "term_name": "GAL-X Team",
+    "taxonomy_type": "authors",
+    "kind": "term"
+  }
+}

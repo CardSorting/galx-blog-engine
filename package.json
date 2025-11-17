@@ -33,7 +33,7 @@
     "static-site",
     "jamstack"
   ],
-  "author": "Editorial Team",
+  "author": "GAL-X Team",
   "license": "MIT",
   "engines": {
     "node": ">=14.0.0"

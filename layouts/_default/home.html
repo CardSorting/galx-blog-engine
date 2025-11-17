@@ -1,34 +1,55 @@
 {{ define "main" }}
-<div class="bg-white">
-  <div class="max-w-7xl mx-auto px-4 py-8">
+<div class="min-h-screen bg-gradient-to-b from-white to-gray-50">
+  <div class="max-w-7xl mx-auto px-4 py-12">
     {{ if .Site.RegularPages }}
-    <div class="mb-12">
-      <div class="border-b border-gray-100 pb-6 mb-8">
-        <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Latest Stories</h2>
+    <div class="mb-16">
+      <div class="text-center mb-12">
+        <h1 class="text-5xl font-bold text-gray-900 tracking-tight mb-4">Latest Stories</h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover insights, tutorials, and perspectives from our editorial team</p>
       </div>
 
       <div class="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
         {{ range first 9 .Site.RegularPages }}
-        <article class="article-card">
+        <article class="article-card group">
           {{ if .Params.featured_image }}
-          <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-48 object-cover">
+          <div class="aspect-video overflow-hidden">
+            <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-full object-cover">
+          </div>
           {{ end }}
-          <div class="p-6">
-            <h3 class="mb-3">
-              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <div class="p-8">
+            <div class="flex items-center space-x-3 mb-4">
+              {{ if .Params.categories }}
+              {{ range first 1 .Params.categories }}
+              <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="category-link">
+                {{ . }}
+              </a>
+              {{ end }}
+              {{ end }}
+              <span class="text-gray-400">•</span>
+              <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" class="text-sm text-gray-500 font-medium">
+                {{ .Date.Format "January 2, 2006" }}
+              </time>
+            </div>
+            <h3 class="mb-4">
+              <a href="{{ .RelPermalink }}" class="hover:text-blue-600 transition-colors">{{ .Title }}</a>
             </h3>
-            <div class="text-sm text-gray-500 mb-3 flex items-center">
-              <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            <div class="text-sm text-gray-600 mb-4 flex items-center space-x-4">
               {{ if .Params.readingTime }}
-                <span class="mx-2">·</span>
-                <span>{{ .ReadingTime }} min read</span>
+                <span class="flex items-center">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  {{ .ReadingTime }} min read
+                </span>
               {{ end }}
             </div>
-            <p class="line-clamp-3">{{ .Summary }}</p>
+            <p class="line-clamp-3 text-gray-600 mb-6">{{ .Summary }}</p>
             {{ if .Params.tags }}
-            <div class="mt-4">
-              {{ range first 2 .Params.tags }}
-                <span class="inline-block text-xs text-gray-500 uppercase tracking-wide font-medium mr-3">{{ . }}</span>
+            <div class="flex flex-wrap gap-2">
+              {{ range first 3 .Params.tags }}
+                <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="tag-link">
+                  #{{ . }}
+                </a>
               {{ end }}
             </div>
             {{ end }}
@@ -37,7 +58,7 @@
         {{ end }}
       </div>
 
-      <div class="mt-12 text-center">
+      <div class="mt-16 text-center">
         <a href="{{ "/posts" | relURL }}" class="btn-primary">
           View All Stories →
         </a>

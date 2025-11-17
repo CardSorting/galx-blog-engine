@@ -1,9 +1,9 @@
 ---
-title: "Editorial Blog - Modern Publishing & Journalism"
+title: "GAL-X - Tech Innovation & Insights"
 description: "A modern editorial blog featuring in-depth analysis, journalistic excellence, and professional content creation. Join our community of writers and readers."
 type: "website"
 layout: "home"
-hero_title: "Editorial Blog"
+hero_title: "GAL-X"
 hero_subtitle: "Modern Publishing. Journalistic Excellence."
 hero_description: "We deliver compelling editorial content that informs, inspires, and engages our global audience through professional journalism and expert insights."
 hero_cta_text: "Start Reading"
@@ -40,7 +40,7 @@ seo_features:
   - "Core Web Vitals compliant"
 ---
 
-# Welcome to Our Editorial Blog
+# Welcome to GAL-X
 
 We are dedicated to delivering high-quality editorial content that combines journalistic excellence with modern web standards. Our editorial team brings together experienced writers, researchers, and industry experts to provide comprehensive analysis and insights across multiple domains.
 
@@ -48,7 +48,7 @@ We are dedicated to delivering high-quality editorial content that combines jour
 
 Our editorial scope encompasses a wide range of topics, ensuring comprehensive coverage of important issues and trends that matter to our audience.
 
-### Our Editorial Standards
+### Our GAL-X Standards
 
 - **Fact-Based Reporting**: All content is thoroughly researched and fact-checked
 - **Diverse Perspectives**: Multiple viewpoints represented in our editorial content

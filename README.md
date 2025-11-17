@@ -1,4 +1,4 @@
-# Galx Blog Engine
+# GAL-X Blog Engine
 
 **🚀 Enterprise-Grade Blogging Platform** - A high-performance, production-ready blog engine built with Hugo, featuring advanced security, automated deployments, and comprehensive documentation.
 
@@ -9,7 +9,7 @@
 
 ## 📋 Overview
 
-Galx Blog Engine is a modern, enterprise-ready blogging platform built with Hugo. It's designed for performance, security, and ease of use, making it perfect for content creators, developers, and organizations looking to publish content at scale.
+GAL-X Blog Engine is a modern, enterprise-ready blogging platform built with Hugo. It's designed for performance, security, and ease of use, making it perfect for content creators, developers, and organizations looking to publish content at scale.
 
 ## ✨ Features
 

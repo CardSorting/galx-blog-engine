@@ -1,1 +1,15 @@
-{"type":"taxonomy","title":"Editorial Team","description":"","url":"https://example.com/authors/editorial-team/","taxonomy":"authors","terms":[],"meta":{"taxonomy_type":"authors","kind":"term"}}
+{
+  "type": "term",
+  "title": "Editorial Team",
+  "description": "",
+  "url": "http://localhost:1313/authors/editorial-team/",
+  "term": "Editorial Team",
+  "taxonomy": "authors",
+  "posts": [],
+  "meta": {
+    "total_posts": 1,
+    "term_name": "Editorial Team",
+    "taxonomy_type": "authors",
+    "kind": "term"
+  }
+}
