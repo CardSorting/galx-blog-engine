@@ -72,11 +72,11 @@
 {{ if eq .Site.Params.environment "production" }}
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com https://cdn.mxpnl.com https://www.clarity.ms;
+  script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com;
   img-src 'self' data: https:;
-  connect-src 'self' https://plausible.io https://www.google-analytics.com https://api-js.mixpanel.com https://api.mixpanel.com https://www.clarity.ms;
+  connect-src 'self';
   frame-src https://www.youtube.com https://www.youtube-nocookie.com;
   object-src 'none';
   base-uri 'self';
@@ -102,73 +102,7 @@
         crossorigin="anonymous"
         defer></script>
 
-<!-- Google Analytics 4 -->
-{{ if and (.Site.Params.analytics.google.id) (ne .Site.Params.environment "development") (not (strings.HasPrefix .Site.Params.analytics.google.id "G-XXXXX")) }}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.analytics.google.id }}"></script>
-<script type="text/javascript">
-// @ts-nocheck
-  var googleId = "{{ .Site.Params.analytics.google.id }}";
-  var anonymizeIp = "{{ if .Site.Params.analytics.google.anonymize_ip }}true{{ else }}false{{ end }}";
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', googleId, {
-    'custom_map': {'dimension1': 'page_location'}
-  });
-  gtag('config', googleId, {
-    'send_page_view': true
-  });
-  gtag('config', googleId, {
-    'anonymize_ip': anonymizeIp
-  });
-</script>
-{{ end }}
 
-<!-- Mixpanel Analytics -->
-{{ if and (.Site.Params.analytics.mixpanel.token) (ne .Site.Params.analytics.mixpanel.token "YOUR_MIXPANEL_TOKEN") }}
-<script src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"></script>
-<script type="text/javascript">
-// @ts-nocheck
-  var mixpanelToken = "{{ .Site.Params.analytics.mixpanel.token }}";
-  var mixpanelDebug = "{{ if .Site.Params.analytics.mixpanel.debug }}true{{ else }}false{{ end }}";
-  (function() {
-    mixpanel.init(mixpanelToken, {
-      debug: mixpanelDebug,
-      track_pageview: true,
-      persistence: 'localStorage'
-    });
-  })();
-</script>
-{{ end }}
-
-<!-- Hotjar UX Tracking -->
-{{ if and (.Site.Params.analytics.hotjar.id) (ne .Site.Params.analytics.hotjar.id "YOUR_HOTJAR_SITE_ID") }}
-<script type="text/javascript">
-// @ts-nocheck
-  var hotjarId = "{{ .Site.Params.analytics.hotjar.id }}";
-  (function(h,o,t,j,a,r){
-      h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-      h._hjSettings={hjid:hotjarId,hjsv:6};
-      a=o.getElementsByTagName('head')[0];
-      r=o.createElement('script');r.async=1;
-      r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-      a.appendChild(r);
-  })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-</script>
-{{ end }}
-
-<!-- Microsoft Clarity -->
-{{ if and (.Site.Params.analytics.clarity.id) (ne .Site.Params.analytics.clarity.id "YOUR_CLARITY_PROJECT_ID") }}
-<script type="text/javascript">
-// @ts-nocheck
-  var clarityId = "{{ .Site.Params.analytics.clarity.id }}";
-  (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", clarityId);
-</script>
-{{ end }}
 
 <!-- Service Worker -->
 {{ if and (.Site.Params.enableServiceWorker) (.IsHome) (ne .Site.Params.environment "development") }}

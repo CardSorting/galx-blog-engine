@@ -1,12 +1,18 @@
-# Editorial Hugo Blog
+# Galx Blog Engine
 
-**🏢 Enterprise-Grade Editorial Platform** powered by Hugo - A world-class, production-ready blogging platform with enterprise features, automated deployments, advanced security, and comprehensive documentation.
+**🚀 Enterprise-Grade Blogging Platform** - A high-performance, production-ready blog engine built with Hugo, featuring advanced security, automated deployments, and comprehensive documentation.
 
 [![Hugo](https://img.shields.io/badge/Hugo-0.152.2-blue.svg)](https://gohugo.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Lighthouse Score](https://img.shields.io/badge/Lighthouse-95+-brightgreen.svg)](https://developers.google.com/web/tools/lighthouse)
+[![GitHub Stars](https://img.shields.io/github/stars/CardSorting/galx-blog-engine?style=social)](https://github.com/CardSorting/galx-blog-engine/stargazers)
 
-## ✨ Enterprise Features
+## 📋 Overview
+
+Galx Blog Engine is a modern, enterprise-ready blogging platform built with Hugo. It's designed for performance, security, and ease of use, making it perfect for content creators, developers, and organizations looking to publish content at scale.
+
+## ✨ Features
+
 
 ### 🔒 **Security & Compliance**
 - **Enterprise Security**: CSP headers, SRI, XSS protection, HSTS
@@ -761,6 +767,89 @@ This Hugo Editorial Blog represents **commercial-grade software quality** with:
 🎯 **SEO optimized** with structured data and schema markup  
 🌐 **Global ready** with i18n and CDN optimization  
 📱 **PWA capabilities** for mobile app-like experience  
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Hugo Extended (v0.152.2 or later)
+- Node.js 18+ and npm
+- Git
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone git@github.com:CardSorting/galx-blog-engine.git
+   cd galx-blog-engine
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
+   The site will be available at `http://localhost:1313`
+
+## 🛠 Development
+
+### Build Commands
+
+```bash
+# Development server with hot-reload
+npm run dev
+
+# Production build with optimizations
+npm run build
+
+# Run tests and validations
+npm test
+
+# Deploy to production
+npm run deploy
+```
+
+## 🚀 Deployment
+
+### Netlify
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/CardSorting/galx-blog-engine)
+
+### Vercel
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/CardSorting/galx-blog-engine&project-name=galx-blog&repository-name=galx-blog-engine)
+
+## 🤝 Contributing
+
+We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on how to contribute to this project.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+Distributed under the Apache License 2.0. See [LICENSE](LICENSE) for more information.
+
+## 📚 Resources
+
+- [Hugo Documentation](https://gohugo.io/documentation/)
+- [Hugo Themes](https://themes.gohugo.io/)
+- [Hugo Forum](https://discourse.gohugo.io/)
+
+## 🙏 Acknowledgments
+
+- Built with [Hugo](https://gohugo.io/)
+- Icons by [Feather Icons](https://feathericons.com/)
+- Inspired by the open-source community
+
+## 📬 Contact
+
+Project Link: [https://github.com/CardSorting/galx-blog-engine](https://github.com/CardSorting/galx-blog-engine)
 
 **Built with ❤️ for the world's most demanding publishing requirements**
 

@@ -22,7 +22,7 @@ paginate = 10
   # Newsletter configuration
   [params.newsletter]
     enabled = true
-    service = "mailchimp"  # Options: mailchimp, convertkit, klaviyo, generic
+    service = "mailchimp"
     tags = ["newsletter", "website-signup"]
 
     # Mailchimp configuration
@@ -32,73 +32,14 @@ paginate = 10
       list_id = "YOUR_LIST_ID"
       gdpr_id = "gdpr_permission"
 
-    # ConvertKit configuration
-    [params.newsletter.convertkit]
-      endpoint = "https://api.convertkit.com/v3/forms/YOUR_FORM_ID/subscribe"
-      api_key = "YOUR_CONVERTKIT_API_KEY"
-
-    # Klaviyo configuration
-    [params.newsletter.klaviyo]
-      endpoint = "https://a.klaviyo.com/api/v2/list/YOUR_LIST_ID/subscribe"
-      api_key = "YOUR_KLAVIYO_API_KEY"
-      list_id = "YOUR_LIST_ID"
-
-    # Generic/EmailOctopus configuration
+    # Generic fallback (for development/testing)
     [params.newsletter.generic]
       endpoint = "/api/newsletter/subscribe"
       api_key = ""
 
-  # Analytics configuration for advanced tracking and telemetry
-  [params.analytics]
-    enabled = true
-    telemetry = true
-    ux_tracking = true
-
-    # Google Analytics 4 configuration
-    [params.analytics.google]
-      id = "G-XXXXXXXXXX"  # Your GA4 Measurement ID
-      enhanced_ecommerce = false
-      anonymize_ip = true
-      debug = false
-
-    # Plausible Analytics (privacy-focused, no cookies)
-    [params.analytics.plausible]
-      domain = "yourdomain.com"
-
-    # Fathom Analytics (privacy-focused, lightweight)
-    [params.analytics.fathom]
-      id = "YOUR_SITE_ID"
-
-    # Mixpanel (advanced user tracking and telemetry)
-    [params.analytics.mixpanel]
-      token = "YOUR_MIXPANEL_TOKEN"
-      debug = false
-
-    # Hotjar (UX tracking: heatmaps, recordings, feedback)
-    [params.analytics.hotjar]
-      id = "YOUR_HOTJAR_SITE_ID"
-      snapshot_enabled = true
-      feedback_enabled = true
-
-    # Microsoft Clarity (free UX analytics from Microsoft)
-    [params.analytics.clarity]
-      id = "YOUR_CLARITY_PROJECT_ID"
-
-    # Advanced tracking settings
-    [params.analytics.tracking]
-      track_scroll_depth = true
-      track_time_on_page = true
-      track_click_events = true
-      track_search_queries = true
-      track_social_interactions = true
-      track_reading_progress = true
-      track_custom_events = true
-
 [services]
   [services.disqus]
     shortname = ""
-  [services.googleAnalytics]
-    id = ""
 
 [minify]
   minifyOutput = true
@@ -114,15 +55,14 @@ paginate = 10
   [privacy.disqus]
     disable = false
   [privacy.googleAnalytics]
-    anonymizeIP = true
-    disable = false
+    disable = true
   [privacy.instagram]
-    disable = false
+    disable = true
   [privacy.twitter]
     disable = false
     enableDNT = true
   [privacy.vimeo]
-    disable = false
+    disable = true
   [privacy.youtube]
     disable = false
     privacyEnhanced = true
