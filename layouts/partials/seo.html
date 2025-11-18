@@ -1,73 +1,252 @@
-<!-- Structured Data (JSON-LD) -->
+<!-- Organization Schema (Homepage) -->
+{{ if .IsHome }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "{{ if .IsHome }}WebSite{{ else }}Article{{ end }}",
-  "name": "{{ .Title }}",
-  "url": "{{ .Permalink }}",
-  "description": "{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}",
-  {{ if not .IsHome }}
+  "@type": "Organization",
+  "@id": "{{ .Site.BaseURL }}/#organization",
+  "name": "{{ .Site.Title }}",
+  "url": "{{ .Site.BaseURL }}",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "{{ .Site.BaseURL }}/images/logo.png",
+    "width": 400,
+    "height": 400
+  },
+  "description": "{{ .Site.Params.description }}",
+  "foundingDate": "2024",
+  "sameAs": [
+    "https://twitter.com/galx",
+    "https://www.linkedin.com/company/galx",
+    "https://github.com/galx"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "url": "{{ .Site.BaseURL }}/contact"
+  },
+  "publishingPrinciples": "{{ .Site.BaseURL }}/editorial-guidelines",
+  "ethicsPolicy": "{{ .Site.BaseURL }}/fact-checking-policy"
+}
+</script>
+
+<!-- Website Schema with Search Action -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ .Site.Title }}",
+  "url": "{{ .Site.BaseURL }}",
+  "description": "{{ .Site.Params.description }}",
+  "inLanguage": "{{ .Site.Language.LanguageCode }}",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "{{ .Site.BaseURL }}/#organization"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ .Site.BaseURL }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  },
+  "mainEntity": [
+    {
+      "@type": "SiteNavigationElement",
+      "name": "Home",
+      "url": "{{ .Site.BaseURL }}"
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "name": "Categories",
+      "url": "{{ .Site.BaseURL }}/categories"
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "name": "Authors",
+      "url": "{{ .Site.BaseURL }}/authors"
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "name": "Tags",
+      "url": "{{ .Site.BaseURL }}/tags"
+    }
+  ]
+}
+</script>
+{{ end }}
+
+<!-- Advanced Article Schema (Pages) -->
+{{ if and .IsPage (not .IsHome) }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
   "headline": "{{ .Title }}",
+  "description": "{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}",
+  "articleBody": "{{ .Plain | truncate 3000 }}",
+  "wordCount": "{{ .WordCount }}",
+  "timeRequired": "{{ .ReadingTime }}M",
   "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
   "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-  {{ if .Params.authors }}
-  "author": [
-    {{ range $i, $author := .Params.authors }}
-    {
-      "@type": "Person",
-      "name": "{{ $author }}"
-    }{{ if not (eq (add $i 1) (len $.Params.authors)) }},{{ end }}
-    {{ end }}
-  ],
-  {{ end }}
-  {{ if .Params.featured_image }}
-  "image": "{{ .Params.featured_image | absURL }}",
-  "thumbnailUrl": "{{ .Params.featured_image | absURL }}",
-  {{ end }}
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "{{ .Permalink }}"
   },
+  "url": "{{ .Permalink }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "{{ .Site.BaseURL }}/#website",
+    "url": "{{ .Site.BaseURL }}",
+    "name": "{{ .Site.Title }}"
+  },
+  {{ if or .Params.authors .Params.author }}
+  "author": [
+    {{ range $i, $author := .Params.authors }}
+    {
+      "@type": "Person",
+      "name": "{{ $author }}",
+      "url": "{{ .Site.BaseURL }}/authors/{{ $author | urlize }}",
+      "jobTitle": "{{ if strings.Contains $author "Dr." }}Senior Research Contributor{{ else }}Senior Editorial Contributor{{ end }}",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "{{ .Site.BaseURL }}/#organization"
+      }
+    }{{ if not (eq (add $i 1) (len $.Params.authors)) }},{{ end }}
+    {{ end }}
+    {{ if and .Params.author (not .Params.authors) }}
+    {
+      "@type": "Person",
+      "name": "{{ .Params.author }}",
+      "url": "{{ .Site.BaseURL }}/authors/{{ .Params.author | urlize }}",
+      "jobTitle": "{{ if strings.Contains .Params.author "Dr." }}Senior Research Contributor{{ else }}Senior Editorial Contributor{{ end }}",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "{{ .Site.BaseURL }}/#organization"
+      }
+    }
+    {{ end }}
+  ],
+  {{ end }}
   "publisher": {
     "@type": "Organization",
+    "@id": "{{ .Site.BaseURL }}/#organization",
     "name": "{{ .Site.Title }}",
     "url": "{{ .Site.BaseURL }}",
     "logo": {
       "@type": "ImageObject",
-      "url": "{{ .Site.BaseURL }}/images/logo.png"
+      "url": "{{ .Site.BaseURL }}/images/logo.png",
+      "width": 400,
+      "height": 400
     }
   },
+  {{ if .Params.featured_image }}
+  "image": [
+    {
+      "@type": "ImageObject",
+      "url": "{{ .Params.featured_image | absURL }}",
+      "width": 1200,
+      "height": 628,
+      "caption": "{{ .Title }}"
+    },
+    "{{ .Site.BaseURL }}/images/social-share.jpg"
+  ],
+  {{ end }}
   {{ if .Params.tags }}
   "keywords": "{{ range $i, $tag := .Params.tags }}{{ if $i }}, {{ end }}{{ $tag }}{{ end }}",
+  "about": [
+    {{ range $i, $tag := .Params.tags }}
+    {
+      "@type": "Thing",
+      "name": "{{ $tag }}"
+    }{{ if not (eq (add $i 1) (len $.Params.tags)) }},{{ end }}
+    {{ end }}
+  ],
   {{ end }}
+  {{ if .Params.categories }}
+  "articleSection": "{{ index .Params.categories 0 }}",
+  "genre": "{{ index .Params.categories 0 }}",
   {{ end }}
-
-  {{ if not .IsHome }}
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "{{ .Site.BaseURL }}"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "{{ .Title }}",
-        "item": "{{ .Permalink }}"
-      }
-    ]
+  {{ if .NextInSection }}
+  "paginationPrevious": {
+    "@type": "Article",
+    "name": "{{ .NextInSection.Title }}",
+    "url": "{{ .NextInSection.Permalink }}"
   },
   {{ end }}
+  {{ if .PrevInSection }}
+  "paginationNext": {
+    "@type": "Article",
+    "name": "{{ .PrevInSection.Title }}",
+    "url": "{{ .PrevInSection.Permalink }}"
+  },
+  {{ end }}
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [".speakable-h1", ".speakable-h2", ".speakable-summary"]
+  },
+  "copyrightHolder": {
+    "@type": "Organization",
+    "@id": "{{ .Site.BaseURL }}/#organization"
+  },
+  "license": "{{ .Site.BaseURL }}/terms-of-service"
+}
+</script>
+{{ end }}
+
+<!-- WebSite Context for All Pages -->
+{{ if not .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "{{ .Site.BaseURL }}/#website",
+  "url": "{{ .Site.BaseURL }}",
+  "name": "{{ .Site.Title }}",
+  "description": "{{ .Site.Params.description }}",
+  "inLanguage": "{{ .Site.Language.LanguageCode }}",
   "publisher": {
     "@type": "Organization",
-    "name": "{{ .Site.Title }}",
-    "url": "{{ .Site.BaseURL }}"
+    "@id": "{{ .Site.BaseURL }}/#organization"
   }
 }
 </script>
+{{ end }}
+
+{{ if not .IsHome }}
+<!-- Breadcrumb Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ .Site.BaseURL }}"
+    }
+    {{ if .Section }}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ .Section | title }}",
+      "item": "{{ .Site.BaseURL }}/{{ .Section }}/"
+    }
+    {{ end }}
+    ,{
+      "@type": "ListItem",
+      "position": {{ if .Section }}3{{ else }}2{{ end }},
+      "name": "{{ .Title }}",
+      "item": "{{ .Permalink }}"
+    }
+  ]
+}
+</script>
+{{ end }}
+{{ partial "faq-schema.html" . }}
+{{ partial "video-schema.html" . }}
 
 <!-- Skip to content link for accessibility -->
 <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded z-50" tabindex="0" role="link" aria-label="Skip to main content">

@@ -1,0 +1,36 @@
+<!-- Featured Snippet Shortcode for SEO-rich content blocks -->
+{{ $heading := .Get "heading" }}
+{{ $type := .Get "type" | default "definition" }}
+
+<div class="featured-snippet {{ if eq $type "howto" }}how-to{{ else if eq $type "faq" }}faq{{ else }}{{ $type }}{{ end }}">
+  {{ if $heading }}
+  <h2 class="speakable-h2 featured-heading {{ if eq $type "definition" }}definition-term{{ end }}">{{ $heading }}</h2>
+  {{ end }}
+  <div class="featured-content {{ if eq $type "definition" }}definition-description{{ end }}">
+    {{ .Inner | markdownify }}
+  </div>
+</div>
+
+<!-- Featured Snippet Schema -->
+{{ if eq $type "definition" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  "name": "{{ $heading }}",
+  "description": "{{ .Inner | plainify | truncate 300 }}"
+}
+</script>
+{{ else if eq $type "howto" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "{{ $heading }}",
+  "description": "{{ .Inner | plainify | truncate 300 }}",
+  "supply": [],
+  "tool": [],
+  "step": []
+}
+</script>
+{{ end }}

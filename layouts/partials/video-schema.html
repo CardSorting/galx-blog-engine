@@ -1,0 +1,35 @@
+<!-- VideoObject Schema for video content -->
+{{ if and .IsPage .Params.video }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "{{ if .Params.video.title }}{{ .Params.video.title }}{{ else }}{{ .Title }}{{ end }}",
+  "description": "{{ if .Params.video.description }}{{ .Params.video.description }}{{ else }}{{ .Description | default .Summary | plainify | truncate 160 }}{{ end }}",
+  "thumbnailUrl": "{{ if .Params.video.thumbnail }}{{ .Params.video.thumbnail | absURL }}{{ else }}{{ .Params.featured_image | absURL }}{{ end }}",
+  "uploadDate": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+  "duration": "{{ if .Params.video.duration }}{{ .Params.video.duration }}{{ else }}PT0M0S{{ end }}",
+  "contentUrl": "{{ if .Params.video.url }}{{ .Params.video.url }}{{ else }}{{ .Params.video.youtube }}{{ end }}",
+  "embedUrl": "{{ if .Params.video.youtube }}https://www.youtube.com/embed/{{ .Params.video.youtube }}{{ else }}{{ .Params.video.embed_url }}{{ end }}",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": { "@type": "WatchAction" },
+    "userInteractionCount": "{{ if .Params.video.views }}{{ .Params.video.views }}{{ else }}0{{ end }}"
+  },
+  {{ if .Params.video.transcript }}
+  "transcript": "{{ .Params.video.transcript | plainify | truncate 5000 }}",
+  {{ end }}
+  "isFamilyFriendly": {{ if .Params.video.family_friendly }}{{ .Params.video.family_friendly }}{{ else }}true{{ end }},
+  "regionsAllowed": "{{ range $i, $region := .Params.video.regions_allowed }}{{ if $i }},{{ end }}{{ $region }}{{ end }}",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "{{ $.Site.BaseURL }}/#organization",
+    "name": "{{ $.Site.Title }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ $.Site.BaseURL }}/images/logo.png"
+    }
+  }
+}
+</script>
+{{ end }}

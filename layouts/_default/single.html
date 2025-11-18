@@ -4,6 +4,8 @@
 
 <!-- Article Container -->
 <div class="min-h-screen bg-white">
+<!-- Advanced Breadcrumb Navigation -->
+{{ partial "breadcrumbs.html" . }}
   <!-- Hero Section -->
   <header class="relative">
     {{ if .Params.featured_image }}
@@ -32,12 +34,12 @@
         </div>
         {{ end }}
 
-        <!-- Title -->
-        <h1 class="text-3xl lg:text-5xl font-bold mb-4 leading-tight">{{ .Title }}</h1>
+        <!-- Title with speakable class for Google -->
+        <h1 class="text-3xl lg:text-5xl font-bold mb-4 leading-tight speakable-h1">{{ .Title }}</h1>
 
-        <!-- Article Description -->
+        <!-- Article Description with speakable class -->
         {{ if .Description }}
-        <p class="text-lg lg:text-xl text-gray-200 mb-6 leading-relaxed max-w-3xl">{{ .Description }}</p>
+        <p class="text-lg lg:text-xl text-gray-200 mb-6 leading-relaxed max-w-3xl speakable-summary">{{ .Description }}</p>
         {{ end }}
 
         <!-- Article Metadata -->
@@ -220,13 +222,54 @@
 
       <!-- Related Articles -->
       {{ $related := where .Site.RegularPages "Type" "posts" }}
-      {{ $related = $related | complement . }}
-      {{ if $related }}
+      {{ $currentPage := . }}
+      {{ $related = slice }}
+      {{ range where .Site.RegularPages "Type" "posts" }}
+        {{ if ne .Permalink $currentPage.Permalink }}
+          {{ $related = $related | append . }}
+        {{ end }}
+      {{ end }}
+      {{ $tagRelated := slice }}
+      {{ $categoryRelated := slice }}
+
+      <!-- Find related by tags -->
+      {{ range .Params.tags }}
+        {{ $tag := . }}
+        {{ range where $related ".Params.tags" "intersect" (slice $tag) }}
+          {{ if not (in $tagRelated .) }}
+            {{ $tagRelated = $tagRelated | append . }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
+      <!-- Find related by categories -->
+      {{ range .Params.categories }}
+        {{ $cat := . }}
+        {{ range where $related ".Params.categories" "intersect" (slice $cat) }}
+          {{ if not (in $categoryRelated .) }}
+            {{ if not (in $tagRelated .) }}
+              {{ $categoryRelated = $categoryRelated | append . }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
+      <!-- Combine and limit related articles -->
+      {{ $allRelated := slice }}
+      {{ range $tagRelated | first 2 }}{{ $allRelated = $allRelated | append . }}{{ end }}
+      {{ range $categoryRelated | first 2 }}{{ $allRelated = $allRelated | append . }}{{ end }}
+
+      {{ if $allRelated }}
       <div class="mb-8">
         <h3 class="text-lg font-semibold text-gray-900 mb-6">Related Articles</h3>
         <div class="grid gap-6 md:grid-cols-2">
-          {{ range first 4 $related }}
+          {{ range $allRelated }}
           <article class="bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow">
+            <div class="mb-2">
+              {{ if .Params.featured_image }}
+              <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-32 object-cover rounded mb-2">
+              {{ end }}
+            </div>
             <h4 class="font-semibold text-gray-900 mb-2">
               <a href="{{ .RelPermalink }}" class="hover:text-blue-600">{{ .Title }}</a>
             </h4>

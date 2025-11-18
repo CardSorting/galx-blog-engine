@@ -1,15 +1,1 @@
-{
-  "type": "term",
-  "title": "AI Startup Landscape",
-  "description": "Tracking venture capital flows, competitive dynamics, and market evolution in AI startups. Deep analysis of funding trends, product differentiation, market entry barriers, and exit strategies.",
-  "url": "http://localhost:1313/categories/ai-startup-landscape/",
-  "term": "ai-startup-landscape",
-  "taxonomy": "categories",
-  "posts": [],
-  "meta": {
-    "total_posts": 0,
-    "term_name": "ai-startup-landscape",
-    "taxonomy_type": "categories",
-    "kind": "term"
-  }
-}
+{"type":"term","title":"AI Startup Landscape","description":"Tracking venture capital flows, competitive dynamics, and market evolution in AI startups. Deep analysis of funding trends, product differentiation, market entry barriers, and exit strategies.","url":"https://example.com/categories/ai-startup-landscape/","term":"ai-startup-landscape","taxonomy":"categories","posts":[],"meta":{"total_posts":0,"term_name":"ai-startup-landscape","taxonomy_type":"categories","kind":"term"}}

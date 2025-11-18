@@ -1,15 +1,1 @@
-{
-  "type": "term",
-  "title": "AI/Tech Ecosystem Analysis",
-  "description": "Comprehensive analysis of paradigm shifts, investment patterns, robotics advancements, and competitive dynamics reshaping the AI and technology landscape.",
-  "url": "http://localhost:1313/categories/ecosystem-analysis/",
-  "term": "ecosystem-analysis",
-  "taxonomy": "categories",
-  "posts": [],
-  "meta": {
-    "total_posts": 0,
-    "term_name": "ecosystem-analysis",
-    "taxonomy_type": "categories",
-    "kind": "term"
-  }
-}
+{"type":"term","title":"AI/Tech Ecosystem Analysis","description":"Comprehensive analysis of paradigm shifts, investment patterns, robotics advancements, and competitive dynamics reshaping the AI and technology landscape.","url":"https://example.com/categories/ecosystem-analysis/","term":"ecosystem-analysis","taxonomy":"categories","posts":[],"meta":{"total_posts":3,"term_name":"ecosystem-analysis","taxonomy_type":"categories","kind":"term"}}

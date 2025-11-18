@@ -6,16 +6,25 @@
 <meta name="keywords" content="{{ if .Params.tags }}{{ range $i, $tag := .Params.tags }}{{ if $i }}, {{ end }}{{ $tag }}{{ end }}{{ end }}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
+<!-- Google Search Console verification -->
+<meta name="google-site-verification" content="PLACEHOLDER_GOOGLE_VERIFICATION_CODE">
+
 <!-- Language and locale -->
 <meta name="language" content="{{ .Site.Language.LanguageCode }}">
+{{ if not .IsHome }}
 {{ if .Params.categories }}
-<meta name="article:section" content="{{ range $i, $category := .Params.categories }}{{ if $i }}, {{ end }}{{ $category }}{{ end }}">
+<meta name="article:section" content="{{ index .Params.categories 0 }}">
+<meta name="article:tag" content="{{ range $i, $tag := .Params.tags }}{{ if $i }}, {{ end }}{{ $tag }}{{ end }}">
+{{ end }}
+{{ if or .Params.authors .Params.author }}
+<meta name="article:author" content="{{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $author }}{{ end }}{{ if and .Params.author (not .Params.authors) }}{{ .Params.author }}{{ end }}">
 {{ end }}
 {{ if .PublishDate }}
 <meta name="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
 {{ end }}
 {{ if .Lastmod }}
 <meta name="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ end }}
 {{ end }}
 
 <!-- DNS prefetch -->
@@ -91,12 +100,22 @@
 <!-- TailwindCSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- Main CSS -->
+<!-- Preload critical CSS for Core Web Vitals -->
+{{ if eq .Site.Params.environment "production" }}
+<link rel="preload" href="{{ "css/main.min.css" | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ "css/main.min.css" | relURL }}"></noscript>
+{{ else }}
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.Permalink }}"
       integrity="{{ if $css.Data.Integrity }}{{ $css.Data.Integrity }}{{ end }}"
-      crossorigin="anonymous"
-      {{ if eq .Site.Params.environment "production" }}preload{{ end }}>
+      crossorigin="anonymous">
+{{ end }}
+
+<!-- Resource hints for Core Web Vitals -->
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
 <!-- Main JavaScript -->
 {{ $js := resources.Get "js/script.js" | minify | fingerprint }}

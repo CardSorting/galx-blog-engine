@@ -4,17 +4,23 @@ Allow: /posts/
 Allow: /tags/
 Allow: /categories/
 
+# Disallow admin and sensitive areas
 Disallow: /admin/
 Disallow: /api/
 Disallow: /private/
 Disallow: /draft/
 
-# Block access to sensitive files
+# Block access to duplicate content and sensitive files
 Disallow: /*.json$
-Disallow: /*.xml$
+Disallow: /*?*
 Disallow: /search
 Disallow: /404.html
 
+# Allow crawlers to access CSS and JS for proper rendering
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
 # Sitemaps
-Sitemap: https://example.com/sitemap.xml
-Sitemap: https://example.com/index.xml
+Sitemap: https://galx.ai/sitemap.xml
+Sitemap: https://galx.ai/index.xml
