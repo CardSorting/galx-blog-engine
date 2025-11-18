@@ -1,67 +1,311 @@
 {{ define "main" }}
-<article class="max-w-4xl mx-auto px-4 py-12">
-  <header class="mb-12">
-    <div class="flex items-center justify-between mb-6">
-      <div class="flex flex-col space-y-4">
+<!-- Reading Progress Bar -->
+<div id="reading-progress" class="fixed top-0 left-0 w-full h-1 bg-blue-600 z-50"></div>
+
+<!-- Article Container -->
+<div class="min-h-screen bg-white">
+  <!-- Hero Section -->
+  <header class="relative">
+    {{ if .Params.featured_image }}
+    <div class="relative h-96 lg:h-[28rem] overflow-hidden bg-gradient-to-br from-blue-900 to-blue-700">
+      <div class="absolute inset-0 bg-black opacity-40"></div>
+      <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+    </div>
+    {{ else }}
+    <div class="relative h-48 lg:h-64 overflow-hidden bg-gradient-to-br from-blue-900 to-blue-800">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+    </div>
+    {{ end }}
+
+    <!-- Hero Content -->
+    <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-12 max-w-6xl mx-auto">
+      <div class="text-white">
+        <!-- Category Badge -->
         {{ if .Params.categories }}
-        <div class="flex items-center space-x-2">
-          {{ range .Params.categories }}
-          <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="category-link font-medium uppercase text-sm tracking-wide">
+        <div class="flex items-center space-x-2 mb-4">
+          {{ range first 1 .Params.categories }}
+          <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm text-sm font-medium rounded-full hover:bg-white/30 transition-colors">
             {{ . }}
           </a>
           {{ end }}
         </div>
         {{ end }}
-        <h1 class="text-balance">{{ .Title }}</h1>
-        <div class="flex items-center space-x-2 text-gray-500">
-          <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" class="font-medium">{{ .Date.Format "January 2, 2006" }}</time>
-          {{ if .Params.readingTime }}
-            <span>·</span>
-            <span>{{ .ReadingTime }} min read</span>
-          {{ end }}
+
+        <!-- Title -->
+        <h1 class="text-3xl lg:text-5xl font-bold mb-4 leading-tight">{{ .Title }}</h1>
+
+        <!-- Article Description -->
+        {{ if .Description }}
+        <p class="text-lg lg:text-xl text-gray-200 mb-6 leading-relaxed max-w-3xl">{{ .Description }}</p>
+        {{ end }}
+
+        <!-- Article Metadata -->
+        <div class="flex flex-wrap items-center gap-4 text-sm text-gray-200">
+          <!-- Author Info -->
           {{ if .Params.authors }}
-            <span>·</span>
-            <span>By {{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $author }}{{ end }}</span>
+          <div class="flex items-center space-x-3">
+            <div class="flex -space-x-2">
+              <!-- Author Avatars (placeholders) -->
+              {{ range $i, $author := .Params.authors }}
+                {{ if le $i 2 }}
+                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-xs font-semibold border-2 border-white">
+                  {{ slice $author 0 1 }}
+                </div>
+                {{ end }}
+              {{ end }}
+            </div>
+            <div>
+              <div class="font-medium">By {{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $author }}{{ end }}</div>
+            </div>
+          </div>
+          {{ end }}
+
+          <!-- Publication Date -->
+          <div class="flex items-center space-x-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          </div>
+
+          <!-- Reading Time -->
+          {{ if .Params.readingTime }}
+          <div class="flex items-center space-x-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
+          {{ end }}
+
+          <!-- Last Modified -->
+          {{ if ne .Date .Lastmod }}
+          <div class="flex items-center space-x-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</time>
+          </div>
           {{ end }}
         </div>
       </div>
     </div>
-    {{ if .Params.featured_image }}
-    <div class="mb-8">
-      <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-96 object-cover rounded-lg shadow-sm">
-    </div>
-    {{ end }}
-    {{ if .Description }}
-    <p class="text-xl text-gray-600 leading-relaxed mb-8 font-medium">{{ .Description }}</p>
-    {{ end }}
   </header>
 
-  <div class="prose">
-    {{ .Content }}
-  </div>
+  <article class="max-w-4xl mx-auto px-6 lg:px-4 py-12 lg:py-20">
+    <!-- Article Actions Bar -->
+    <div class="flex items-center justify-between mb-12 p-4 bg-gray-50 rounded-lg">
+      <div class="flex items-center space-x-4">
+        <button class="text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-white transition-colors print:hidden" title="Print Article">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h8z"></path>
+          </svg>
+        </button>
+        <button class="text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-white transition-colors print:hidden" title="Save Article">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+        </button>
+      </div>
 
-  <footer class="mt-16 pt-12 border-t border-gray-200">
-    <div class="flex flex-col space-y-6">
+      <!-- Social Share Buttons -->
+      <div class="flex items-center space-x-2 print:hidden">
+        <span class="text-sm text-gray-600 font-medium mr-2">Share:</span>
+        <button class="text-gray-600 hover:text-blue-600 p-2 rounded-lg hover:bg-white transition-colors" title="Share on Twitter">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+          </svg>
+        </button>
+        <button class="text-gray-600 hover:text-blue-800 p-2 rounded-lg hover:bg-white transition-colors" title="Share on LinkedIn">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </button>
+        <button class="text-gray-600 hover:text-green-600 p-2 rounded-lg hover:bg-white transition-colors" title="Share on WhatsApp">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="lg:flex lg:gap-12">
+      <!-- Table of Contents Sidebar -->
+      <aside class="hidden lg:block lg:w-64 flex-shrink-0">
+        <div class="sticky top-8">
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+              </svg>
+              Contents
+            </h3>
+            <nav id="toc" class="text-sm space-y-2">
+              <!-- Table of contents will be generated here -->
+            </nav>
+          </div>
+
+          <!-- Article Stats -->
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mt-4">
+            <h4 class="text-sm font-semibold text-gray-900 mb-2">Article Info</h4>
+            <div class="space-y-1 text-xs text-gray-600">
+              <div>Words: {{ .WordCount }}</div>
+              <div>Fuzzy Read: {{ .ReadingTime }} min</div>
+              {{ if .Params.featured_image }}
+              <div>✓ Hero image included</div>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="flex-1">
+        <div class="prose prose-lg max-w-none">
+          {{ .Content }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Article Footer -->
+    <footer class="mt-20 pt-12 border-t border-gray-200">
+      <!-- Tags Section -->
       {{ if .Params.tags }}
-      <div>
-        <span class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3 block">Tags</span>
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Related Topics</h3>
         <div class="flex flex-wrap gap-2">
           {{ range .Params.tags }}
-          <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="tag-link">
-            {{ . }}
+          <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="inline-block px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors">
+            #{{ . }}
           </a>
           {{ end }}
         </div>
       </div>
       {{ end }}
 
-      <div class="flex justify-between items-center pt-6">
-        <a href="{{ "/posts" | relURL }}" class="btn-secondary">
-          ← Back to Stories
-        </a>
-        <!-- Social sharing could go here -->
+      <!-- Author Biography -->
+      {{ if .Params.authors }}
+      <div class="bg-gray-50 rounded-xl p-6 mb-8">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">About the Authors</h3>
+        <div class="space-y-4">
+          {{ range .Params.authors }}
+          <div class="flex items-start space-x-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0">
+              {{ slice . 0 1 }}
+            </div>
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-900">{{ . }}</h4>
+              <p class="text-sm text-gray-600 mt-1">Senior {{ if strings.Contains . "Dr." }}Research{{ else }}Editorial{{ end }} Contributor at GAL-X, specializing in AI and technology policy analysis.</p>
+            </div>
+          </div>
+          {{ end }}
+        </div>
       </div>
-    </div>
-  </footer>
-</article>
+      {{ end }}
+
+      <!-- Newsletter Signup -->
+      <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-8 text-center mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Stay Informed</h3>
+        <p class="text-lg text-gray-600 mb-6">Get the latest insights on AI ecosystem developments delivered to your inbox</p>
+        <div class="max-w-md mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="email" name="EMAIL" placeholder="Enter your email" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+            <button type="submit" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">Subscribe</button>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">Weekly updates • Unsubscribe anytime</p>
+        </div>
+      </div>
+
+      <!-- Related Articles -->
+      {{ $related := where .Site.RegularPages "Type" "posts" }}
+      {{ $related = $related | complement . }}
+      {{ if $related }}
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Related Articles</h3>
+        <div class="grid gap-6 md:grid-cols-2">
+          {{ range first 4 $related }}
+          <article class="bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow">
+            <h4 class="font-semibold text-gray-900 mb-2">
+              <a href="{{ .RelPermalink }}" class="hover:text-blue-600">{{ .Title }}</a>
+            </h4>
+            <p class="text-sm text-gray-600 mb-3 line-clamp-2">{{ .Summary | truncate 120 }}</p>
+            <div class="flex items-center text-xs text-gray-500">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+              {{ if .Params.readingTime }}
+              <span class="mx-2">•</span>
+              <span>{{ .ReadingTime }} min read</span>
+              {{ end }}
+            </div>
+          </article>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+
+      <!-- Navigation -->
+      <div class="flex items-center justify-between pt-8 border-t border-gray-200">
+        <a href="{{ "/categories" | relURL }}" class="btn-secondary">
+          ← Browse Categories
+        </a>
+        <div class="flex space-x-4">
+          <!-- Previous/Next can be added later -->
+        </div>
+      </div>
+    </footer>
+  </article>
+</div>
+
+<!-- Reading Progress Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const progressBar = document.getElementById('reading-progress');
+  const article = document.querySelector('article');
+
+  function updateProgress() {
+    const scrollTop = window.pageYOffset;
+    const articleTop = article.offsetTop;
+    const articleHeight = article.offsetHeight;
+    const windowHeight = window.innerHeight;
+
+    const progress = Math.min(100, ((scrollTop - articleTop + windowHeight) / articleHeight) * 100);
+    progressBar.style.width = progress + '%';
+  }
+
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+});
+</script>
+
+<!-- Table of Contents Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toc = document.getElementById('toc');
+  const headings = document.querySelectorAll('article h2, article h3, article h4');
+
+  if (headings.length > 0 && toc) {
+    headings.forEach((heading, index) => {
+      const id = 'heading-' + index;
+      heading.id = id;
+
+      const link = document.createElement('a');
+      link.href = '#' + id;
+      link.textContent = heading.textContent;
+      link.className = 'block text-gray-700 hover:text-blue-600 py-1 transition-colors';
+
+      // Indent based on heading level
+      if (heading.tagName === 'H3') {
+        link.className += ' ml-4';
+      } else if (heading.tagName === 'H4') {
+        link.className += ' ml-8';
+      }
+
+      toc.appendChild(link);
+    });
+  } else if (toc) {
+    toc.innerHTML = '<p class="text-sm text-gray-500">No headings found</p>';
+  }
+});
+</script>
 {{ end }}
