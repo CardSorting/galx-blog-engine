@@ -2,12 +2,12 @@
   "type": "website",
   "title": "GAL-X",
   "description": "We deliver compelling editorial content that informs, inspires, and engages our global audience through professional journalism and expert insights.",
-  "url": "http://localhost:1313/",
+  "url": "http://localhost:58603/",
   "author": "GAL-X",
   "posts": [],
   "meta": {
     "total_posts": 16,
     "site_title": "GAL-X",
-    "baseURL": "http://localhost:1313/"
+    "baseURL": "http://localhost:58603/"
   }
 }

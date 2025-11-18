@@ -164,6 +164,112 @@ This schema establishes **visual hierarchy principles** for creating engaging, s
 
 ---
 
+### **6. Page Layout & Structure Standards**
+
+#### Article Page Architecture (New v2.0)
+
+##### Header Section Standards
+- **Semantic HTML**: Proper `<header>` element for article metadata
+- **Title Hierarchy**: Larger responsive typography (3xl to 4xl)
+- **Metadata Layout**: Horizontal flex with 6-unit gaps, including icons
+- **Content Description**: Optional description paragraph with relaxed leading
+- **Border Separator**: Bottom border with gray-200 color
+
+**Implementation Pattern**:
+```html
+<header class="max-w-4xl mx-auto px-6 lg:px-4 pt-8 pb-4">
+  <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4 leading-tight">{{ .Title }}</h1>
+
+  {{ if .Description }}
+  <p class="text-lg text-gray-600 mb-6 leading-relaxed">{{ .Description }}</p>
+  {{ end }}
+
+  <!-- Article Metadata -->
+  <div class="flex flex-wrap items-center gap-6 text-sm text-gray-500 border-b border-gray-200 pb-4">
+    <!-- Author, Date, Reading Time, Categories -->
+  </div>
+</header>
+```
+
+##### Content Section Standards
+- **Semantic Sectioning**: Proper `<section>` and `<article>` elements
+- **Action Bar Positioning**: Top-aligned with subtle background and borders
+- **Content Container**: Maximum width constraints with responsive padding
+- **Sidebar Integration**: 64-unit width (lg:w-64) with sticky positioning
+
+##### Footer Organization (Primary & Secondary Engagement)
+
+###### **Primary Engagement Area**
+- **Visual Grouping**: Tags and author biography grouped together
+- **Background Treatment**: Subtle gradients (blue-50 to purple-50)
+- **Icon Integration**: Meaningful SVG icons for section headings
+- **Spacing**: 8-unit bottom margin for separation
+
+###### **Secondary Engagement Area**
+- **Newsletter Section**: Centered layout with gradient backgrounds
+- **Related Articles**: Card-based layout with hover animations
+- **Navigation**: Improved button styling with icons
+- **Section Separators**: Border-top elements between major sections
+
+**Enhanced Footer Pattern**:
+```html
+<section class="mt-16 pt-12 border-t border-gray-200">
+  <!-- Primary Engagement Area -->
+  <div class="mb-12">
+    <!-- Tags Section with icon -->
+    <!-- Author Biography with gradient background -->
+  </div>
+
+  <!-- Secondary Engagement Area -->
+  <div class="space-y-8">
+    <!-- Newsletter with enhanced styling -->
+    <!-- Related Articles with improved cards -->
+    <!-- Navigation with better buttons -->
+  </div>
+</section>
+```
+
+##### Action Bar Standards
+- **Background Integration**: Subtle gray-50/30 background with negative margins
+- **Responsive Design**: Horizontal flex with wrap capabilities
+- **Touch Targets**: Adequate 3-unit padding for mobile usability
+- **Social Integration**: Link elements instead of buttons for better semantics
+- **Visual Weight**: Icons and text combinations for clarity
+
+##### Icon Integration Guidelines
+- **Meaningful Icons**: SVG icons that represent section purpose
+- **Consistent Sizing**: 5-unit (w-5 h-5) for headers, 4-unit for buttons
+- **Color Consistency**: CurrentColor for theme adaptability
+- **Spacing**: 2-unit margin-right for text alignment
+
+| **Section Type** | **Required Icon** | **Purpose** |
+|-----------------|-------------------|-------------|
+| **About Authors** | User profile | Person representation |
+| **Related Topics** | Tag/label | Content categorization |
+| **Stay Informed** | Mail envelope | Subscription/communication |
+| **More Like This** | Article stack | Content discovery |
+| **Browse Categories** | Left arrow | Navigation back |
+
+---
+
+### **7. Interactive Element Standards**
+
+#### JavaScript Consolidation Guidelines
+- **Function Grouping**: Logical grouping of related functionalities
+- **Helper Functions**: Reusable utilities for common operations
+- **Performance Optimization**: Passive event listeners where appropriate
+- **Error Prevention**: Null checks and fallback behaviors
+- **Code Organization**: Descriptive variable naming and constants
+
+#### Table of Contents Standards
+- **Unified Logic**: Single function handling both mobile and desktop
+- **Semantic Anchors**: Proper heading ID assignment and linking
+- **Scroll Optimization**: RequestAnimationFrame or throttled updates
+- **Accessibility**: Keyboard navigation and screen reader support
+- **Progressive Enhancement**: Graceful degradation without JavaScript
+
+---
+
 ## ⚡ **Efficiency Optimization Rules**
 
 ### **Content Density Management**
@@ -266,8 +372,9 @@ This schema **evolves based on reader analytics and editorial feedback**:
 - **Technology Updates**: Leveraging new shortcode capabilities
 
 ### **Version Control**
+- **v2.0**: Enhanced page layout architecture with semantic HTML structure, improved footer organization, and consolidated JavaScript (November 2025)
 - **v1.0**: Initial visual hierarchy framework (November 2025)
-- **Changelog**: All modifications documented with rationale
+- **Changelog**: All modifications documented with rationale and structural improvements
 - **Team Approval**: Schema updates require editorial board consent
 
 ---

@@ -1,249 +1,97 @@
 {{ define "main" }}
-<div class="min-h-screen bg-gradient-to-b from-white to-gray-50">
-  <div class="max-w-7xl mx-auto px-4 py-12">
-    <!-- Featured Monitoring Categories -->
-    <div class="mb-20">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">Monitoring Categories</h2>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Comprehensive coverage of the AI and tech ecosystem across key domains</p>
+<!-- Header Section Standards -->
+<header class="home-header">
+  <h1 class="home-title">GAL-X AI Ecosystem Monitoring</h1>
+  <p class="home-description">Comprehensive coverage of AI and tech ecosystem developments across key domains.</p>
+  <!-- Article Metadata -->
+  <div class="home-metadata">
+    <span>Last updated: {{ now.Format "January 2006" }}</span>
+    <span>•</span>
+    <span>{{ len .Site.RegularPages }} articles</span>
+  </div>
+</header>
+
+<!-- Content Section Standards -->
+<section class="home-section">
+  <!-- Monitoring Categories -->
+  <div class="home-categories">
+    <h2 class="home-section-title">📊 **Monitoring Categories**</h2>
+    <div class="home-categories-grid">
+      <div class="home-category-item">
+        <h3 class="home-category-title">🔬 **AI Academic Research**</h3>
+        <p class="home-category-description">Peer-reviewed papers, methodology analysis, reproducibility assessment.</p>
+        <a href="{{ "/categories/ai-academic-research" | relURL }}" class="home-category-link">Explore research →</a>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-        <!-- AI Startup Landscape -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-semibold text-gray-900 mb-2">AI Startup Landscape</h3>
-          <p class="text-sm text-gray-600 mb-4">Funding trends, competitive intelligence, founder insights, and market entry analysis.</p>
-          <a href="{{ "/categories/ai-startup-landscape" | relURL }}" class="text-sm font-medium text-blue-600 hover:text-blue-800">Explore startups →</a>
-        </div>
-
-        <!-- AI Academic Research -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-semibold text-gray-900 mb-2">AI Academic Research</h3>
-          <p class="text-sm text-gray-600 mb-4">Peer-reviewed papers, methodology analysis, reproducibility assessment, and ethical research.</p>
-          <a href="{{ "/categories/ai-academic-research" | relURL }}" class="text-sm font-medium text-green-600 hover:text-green-800">Explore research →</a>
-        </div>
-
-        <!-- Bleeding Edge Frontier -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-semibold text-gray-900 mb-2">Bleeding Edge Frontier</h3>
-          <p class="text-sm text-gray-600 mb-4">Latest AI releases, technical specifications, performance benchmarks, and industry impact.</p>
-          <a href="{{ "/categories/bleeding-edge-frontier" | relURL }}" class="text-sm font-medium text-purple-600 hover:text-purple-800">Explore releases →</a>
-        </div>
-
-        <!-- Ecosystem Analysis -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-semibold text-gray-900 mb-2">Ecosystem Analysis</h3>
-          <p class="text-sm text-gray-600 mb-4">Strategic insights on trends, investments, robotics innovations, and competitive landscape.</p>
-          <a href="{{ "/categories/ecosystem-analysis" | relURL }}" class="text-sm font-medium text-red-600 hover:text-red-800">Explore analysis →</a>
-        </div>
+      <div class="home-category-item">
+        <h3 class="home-category-title">🚀 **AI Startup Landscape**</h3>
+        <p class="home-category-description">Funding trends, competitive intelligence, founder insights.</p>
+        <a href="{{ "/categories/ai-startup-landscape" | relURL }}" class="home-category-link">Explore startups →</a>
       </div>
-    </div>
-
-    <!-- Featured Stories by Category -->
-    <div class="mb-20">
-      <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold text-gray-900 tracking-tight mb-4">Featured Coverage</h2>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Latest insights from our monitoring categories</p>
+      <div class="home-category-item">
+        <h3 class="home-category-title">⚡ **Bleeding Edge Frontier**</h3>
+        <p class="home-category-description">Latest AI releases, technical specifications, performance benchmarks.</p>
+        <a href="{{ "/categories/bleeding-edge-frontier" | relURL }}" class="home-category-link">Explore releases →</a>
       </div>
-
-      <!-- Ecosystem Analysis Featured Stories -->
-      <div class="mb-16">
-        <div class="flex items-center mb-8">
-          <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mr-4">
-            <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-2xl font-bold text-gray-900">Ecosystem Analysis</h3>
-            <p class="text-gray-600">Strategic insights on trends, investments, and competitive dynamics</p>
-          </div>
-          <div class="ml-auto">
-            <a href="{{ "/categories/ecosystem-analysis" | relURL }}" class="text-red-600 hover:text-red-800 font-medium">View all analysis →</a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {{ range where .Site.RegularPages ".Params.categories" "intersect" (slice "ecosystem-analysis") | first 3 }}
-          <article class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
-            {{ if .Params.featured_image }}
-            <div class="aspect-video overflow-hidden">
-              <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-full object-cover">
-            </div>
-            {{ end }}
-            <div class="p-6">
-              <div class="flex items-center space-x-3 mb-3">
-                <span class="inline-block px-3 py-1 bg-red-100 text-red-800 text-xs font-medium rounded-full">Ecosystem Analysis</span>
-                <span class="text-gray-400">•</span>
-                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" class="text-sm text-gray-500">
-                  {{ .Date.Format "Jan 2, 2006" }}
-                </time>
-              </div>
-              <h4 class="font-semibold text-gray-900 mb-2 hover:text-red-600 transition-colors">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-              </h4>
-              <p class="text-sm text-gray-600 mb-4 line-clamp-2">{{ .Summary | truncate 120 }}</p>
-              <div class="flex items-center justify-between">
-                {{ if .Params.readingTime }}
-                <span class="text-xs text-gray-500 flex items-center">
-                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                  </svg>
-                  {{ .ReadingTime }} min read
-                </span>
-                {{ end }}
-                <a href="{{ .RelPermalink }}" class="text-sm font-medium text-red-600 hover:text-red-800">Read more →</a>
-              </div>
-            </div>
-          </article>
-          {{ end }}
-        </div>
-      </div>
-
-      <!-- Other Categories Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Academic Research -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <div class="flex items-center mb-6">
-            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-4">
-              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-lg font-semibold text-gray-900">AI Academic Research</h4>
-              <p class="text-sm text-gray-600">Latest from peer-reviewed conferences</p>
-            </div>
-            <div class="ml-auto">
-              <a href="{{ "/categories/ai-academic-research" | relURL }}" class="text-sm font-medium text-green-600 hover:text-green-800">Explore research →</a>
-            </div>
-          </div>
-          {{ $academic := where .Site.RegularPages ".Params.categories" "intersect" (slice "ai-academic-research") | first 1 }}
-          {{ if $academic }}
-          <h5 class="font-medium text-gray-900 mb-2">
-            <a href="{{ (index $academic 0).RelPermalink }}" class="hover:text-green-600">{{ (index $academic 0).Title }}</a>
-          </h5>
-          <p class="text-sm text-gray-600">{{ (index $academic 0).Summary | truncate 100 }}</p>
-          {{ else }}
-          <p class="text-sm text-gray-500 italic">Latest academic insights coming soon...</p>
-          {{ end }}
-        </div>
-
-        <!-- AI Startups -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <div class="flex items-center mb-6">
-            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-lg font-semibold text-gray-900">AI Startup Landscape</h4>
-              <p class="text-sm text-gray-600">Funding trends and competitive insights</p>
-            </div>
-            <div class="ml-auto">
-              <a href="{{ "/categories/ai-startup-landscape" | relURL }}" class="text-sm font-medium text-blue-600 hover:text-blue-800">Explore startups →</a>
-            </div>
-          </div>
-          {{ $startup := where .Site.RegularPages ".Params.categories" "intersect" (slice "ai-startup-landscape") | first 1 }}
-          {{ if $startup }}
-          <h5 class="font-medium text-gray-900 mb-2">
-            <a href="{{ $startup.RelPermalink }}" class="hover:text-blue-600">{{ $startup.Title }}</a>
-          </h5>
-          <p class="text-sm text-gray-600">{{ $startup.Summary | truncate 100 }}</p>
-          {{ else }}
-          <p class="text-sm text-gray-500 italic">Latest startup coverage coming soon...</p>
-          {{ end }}
-        </div>
-
-        <!-- Bleeding Edge Releases -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <div class="flex items-center mb-6">
-            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-lg font-semibold text-gray-900">Bleeding Edge Releases</h4>
-              <p class="text-sm text-gray-600">Latest AI releases and technical breakthroughs</p>
-            </div>
-            <div class="ml-auto">
-              <a href="{{ "/categories/bleeding-edge-frontier" | relURL }}" class="text-sm font-medium text-purple-600 hover:text-purple-800">Explore releases →</a>
-            </div>
-          </div>
-          {{ $frontier := where .Site.RegularPages ".Params.categories" "intersect" (slice "bleeding-edge-frontier") | first 1 }}
-          {{ if $frontier }}
-          <h5 class="font-medium text-gray-900 mb-2">
-            <a href="{{ $frontier.RelPermalink }}" class="hover:text-purple-600">{{ $frontier.Title }}</a>
-          </h5>
-          <p class="text-sm text-gray-600">{{ $frontier.Summary | truncate 100 }}</p>
-          {{ else }}
-          <p class="text-sm text-gray-500 italic">Latest release coverage coming soon...</p>
-          {{ end }}
-        </div>
-
-        <!-- Robotics & AI -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <div class="flex items-center mb-6">
-            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
-              <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-lg font-semibold text-gray-900">Robotics & AI</h4>
-              <p class="text-sm text-gray-600">Advances in autonomous systems and cobots</p>
-            </div>
-            <div class="ml-auto">
-              <a href="{{ "/categories/ecosystem-analysis" | relURL }}" class="text-sm font-medium text-orange-600 hover:text-orange-800">Explore robotics →</a>
-            </div>
-          </div>
-          <div class="border-t border-gray-100 pt-4">
-            <h6 class="text-sm font-medium text-gray-900 mb-3">Robotics Focus Areas:</h6>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-2 py-1 bg-orange-50 text-orange-700 text-xs rounded-md">Humanoid Robots</span>
-              <span class="px-2 py-1 bg-orange-50 text-orange-700 text-xs rounded-md">Industrial Automation</span>
-              <span class="px-2 py-1 bg-orange-50 text-orange-700 text-xs rounded-md">AI Integration</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Call to Action -->
-      <div class="mt-16 text-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8">
-        <h3 class="text-2xl font-bold text-gray-900 mb-4">Stay Ahead of AI Innovation</h3>
-        <p class="text-lg text-gray-600 mb-6">Get comprehensive coverage of AI ecosystem developments delivered to your inbox</p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="{{ "/categories" | relURL }}" class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-800 transition-colors">
-            Browse All Topics
-          </a>
-          <a href="#newsletter" class="inline-flex items-center px-6 py-3 bg-white text-gray-900 font-medium rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-            Subscribe to Updates
-          </a>
-        </div>
+      <div class="home-category-item">
+        <h3 class="home-category-title">📈 **Ecosystem Analysis**</h3>
+        <p class="home-category-description">Strategic insights on trends, investments, competitive landscape.</p>
+        <a href="{{ "/categories/ecosystem-analysis" | relURL }}" class="home-category-link">Explore analysis →</a>
       </div>
     </div>
   </div>
-</div>
+
+  <!-- Latest Posts by Category -->
+  <div class="home-latest">
+    <h2 class="home-section-title">📰 **Latest Coverage**</h2>
+    <div class="home-latest-section">
+      {{ range $category := slice "ecosystem-analysis" "ai-academic-research" "bleeding-edge-frontier" "ai-startup-landscape" }}
+        {{ $posts := where $.Site.RegularPages ".Params.categories" "intersect" (slice $category) | first 2 }}
+        {{ if $posts }}
+          <div class="home-latest-section">
+            <h3 class="home-latest-category-title capitalize">{{ replaceRE "-" " " $category }}</h3>
+            <div class="home-post-item">
+              {{ range $posts }}
+                <article class="home-post-item">
+                  <h4 class="home-post-title">
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                  </h4>
+                  <p class="home-post-summary">{{ .Summary | truncate 150 }}</p>
+                  <time class="home-post-date">{{ .Date.Format "Jan 2, 2006" }}</time>
+                </article>
+              {{ end }}
+            </div>
+            <a href="{{ printf "/categories/%s" $category | relURL }}" class="home-show-more">View all in {{ replaceRE "-" " " $category }} →</a>
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Footer Organization -->
+<section class="home-footer">
+  <!-- Primary Engagement Area -->
+  <div class="home-tags">
+    <div class="home-tags-list">
+      {{ range $.Site.Taxonomies.tags }}
+        <a href="{{ .Page.RelPermalink }}" class="home-tag">#{{ .Page.Title }}</a>
+      {{ end }}
+    </div>
+  </div>
+
+  <!-- Secondary Engagement Area -->
+  <div class="home-newsletter">
+    <div class="home-newsletter-center">
+      <h3 class="home-newsletter-title">📧 Stay Updated</h3>
+      <p class="home-newsletter-description">Get comprehensive AI ecosystem coverage delivered weekly.</p>
+      <a href="#newsletter" class="home-btn">Subscribe to Newsletter</a>
+    </div>
+
+    <div class="home-nav-links">
+      <a href="{{ "/archive" | relURL }}">Archive</a>
+      <a href="{{ "/categories" | relURL }}">All Categories</a>
+      <a href="{{ "/contact" | relURL }}">Contact</a>
+    </div>
+  </div>
+</section>
 {{ end }}

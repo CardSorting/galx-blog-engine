@@ -2,7 +2,7 @@
   "type": "taxonomy",
   "title": "Bleeding Edge Frontier & AI Releases",
   "description": "Real-time coverage of AI model releases, technical architectures, performance benchmarks, and industry adoption. Analysis of safety measures and competitive positioning.",
-  "url": "http://localhost:1313/categories/bleeding-edge-frontier/",
+  "url": "http://localhost:58603/categories/bleeding-edge-frontier/",
   "taxonomy": "categories",
   "terms": null,
   "meta": {
