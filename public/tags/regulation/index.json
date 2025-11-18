@@ -1,1 +1,15 @@
-{"type":"term","title":"Regulation","description":"","url":"https://example.com/tags/regulation/","term":"regulation","taxonomy":"tags","posts":[],"meta":{"total_posts":1,"term_name":"regulation","taxonomy_type":"tags","kind":"term"}}
+{
+  "type": "term",
+  "title": "Regulation",
+  "description": "",
+  "url": "http://localhost:53610/tags/regulation/",
+  "term": "regulation",
+  "taxonomy": "tags",
+  "posts": [],
+  "meta": {
+    "total_posts": 1,
+    "term_name": "regulation",
+    "taxonomy_type": "tags",
+    "kind": "term"
+  }
+}

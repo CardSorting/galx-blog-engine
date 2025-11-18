@@ -1,0 +1,13 @@
+{
+  "type": "taxonomy",
+  "title": "{{ .Title }}",
+  "description": "{{ .Description }}",
+  "url": "{{ .Permalink }}",
+  "taxonomy": "{{ .Data.Plural | default .Data.Singular }}",
+  "terms": {{ .Pages | jsonify }},
+  "meta": {
+    "taxonomy_type": "{{ .Data.Plural | default .Data.Singular }}",
+    "total_terms": {{ len .Pages }},
+    "kind": "{{ .Kind }}"
+  }
+}

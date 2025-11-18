@@ -1,1 +1,15 @@
-{"type":"term","title":"Editorial","description":"","url":"https://example.com/tags/editorial/","term":"editorial","taxonomy":"tags","posts":[],"meta":{"total_posts":1,"term_name":"editorial","taxonomy_type":"tags","kind":"term"}}
+{
+  "type": "term",
+  "title": "Editorial",
+  "description": "",
+  "url": "http://localhost:53610/tags/editorial/",
+  "term": "editorial",
+  "taxonomy": "tags",
+  "posts": [],
+  "meta": {
+    "total_posts": 1,
+    "term_name": "editorial",
+    "taxonomy_type": "tags",
+    "kind": "term"
+  }
+}

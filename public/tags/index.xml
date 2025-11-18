@@ -1,1 +1,159 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tags on GAL-X</title><link>https://example.com/tags/</link><description>Recent content in Tags on GAL-X</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 17 Nov 2025 18:45:00 -0700</lastBuildDate><atom:link href="https://example.com/tags/index.xml" rel="self" type="application/rss+xml"/><item><title>AI Ethics</title><link>https://example.com/tags/ai-ethics/</link><pubDate>Mon, 17 Nov 2025 18:45:00 -0700</pubDate><guid>https://example.com/tags/ai-ethics/</guid><description/></item><item><title>Content Governance</title><link>https://example.com/tags/content-governance/</link><pubDate>Mon, 17 Nov 2025 18:45:00 -0700</pubDate><guid>https://example.com/tags/content-governance/</guid><description/></item><item><title>Editorial Guidelines</title><link>https://example.com/tags/editorial-guidelines/</link><pubDate>Mon, 17 Nov 2025 18:45:00 -0700</pubDate><guid>https://example.com/tags/editorial-guidelines/</guid><description/></item><item><title>Fact Checking</title><link>https://example.com/tags/fact-checking/</link><pubDate>Mon, 17 Nov 2025 18:45:00 -0700</pubDate><guid>https://example.com/tags/fact-checking/</guid><description/></item><item><title>Journalism Standards</title><link>https://example.com/tags/journalism-standards/</link><pubDate>Mon, 17 Nov 2025 18:45:00 -0700</pubDate><guid>https://example.com/tags/journalism-standards/</guid><description/></item><item><title>AI</title><link>https://example.com/tags/ai/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/ai/</guid><description/></item><item><title>Governance</title><link>https://example.com/tags/governance/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/governance/</guid><description/></item><item><title>Policy</title><link>https://example.com/tags/policy/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/policy/</guid><description/></item><item><title>Regulation</title><link>https://example.com/tags/regulation/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/regulation/</guid><description/></item><item><title>Technology-Law</title><link>https://example.com/tags/technology-law/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/technology-law/</guid><description/></item><item><title>Cybersecurity</title><link>https://example.com/tags/cybersecurity/</link><pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/cybersecurity/</guid><description/></item><item><title>Enterprise</title><link>https://example.com/tags/enterprise/</link><pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/enterprise/</guid><description/></item><item><title>Investment</title><link>https://example.com/tags/investment/</link><pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/investment/</guid><description/></item><item><title>Risk-Management</title><link>https://example.com/tags/risk-management/</link><pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/risk-management/</guid><description/></item><item><title>Zero-Trust</title><link>https://example.com/tags/zero-trust/</link><pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/zero-trust/</guid><description/></item><item><title>Blogging</title><link>https://example.com/tags/blogging/</link><pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/blogging/</guid><description/></item><item><title>Content-Management</title><link>https://example.com/tags/content-management/</link><pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/content-management/</guid><description/></item><item><title>Editorial</title><link>https://example.com/tags/editorial/</link><pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/editorial/</guid><description/></item><item><title>Hugo</title><link>https://example.com/tags/hugo/</link><pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/hugo/</guid><description/></item><item><title>Welcome</title><link>https://example.com/tags/welcome/</link><pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate><guid>https://example.com/tags/welcome/</guid><description/></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on GAL-X</title>
+    <link>http://localhost:53610/tags/</link>
+    <description>Recent content in Tags on GAL-X</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 17 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:53610/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Compression</title>
+      <link>http://localhost:53610/tags/compression/</link>
+      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/compression/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Edge-Ai</title>
+      <link>http://localhost:53610/tags/edge-ai/</link>
+      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/edge-ai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Efficiency</title>
+      <link>http://localhost:53610/tags/efficiency/</link>
+      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/efficiency/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mobile-Inference</title>
+      <link>http://localhost:53610/tags/mobile-inference/</link>
+      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/mobile-inference/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Neural-Networks</title>
+      <link>http://localhost:53610/tags/neural-networks/</link>
+      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/neural-networks/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Transformers</title>
+      <link>http://localhost:53610/tags/transformers/</link>
+      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/transformers/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AI</title>
+      <link>http://localhost:53610/tags/ai/</link>
+      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/ai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Governance</title>
+      <link>http://localhost:53610/tags/governance/</link>
+      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/governance/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Policy</title>
+      <link>http://localhost:53610/tags/policy/</link>
+      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/policy/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Regulation</title>
+      <link>http://localhost:53610/tags/regulation/</link>
+      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/regulation/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Technology-Law</title>
+      <link>http://localhost:53610/tags/technology-law/</link>
+      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/technology-law/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cybersecurity</title>
+      <link>http://localhost:53610/tags/cybersecurity/</link>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/cybersecurity/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Enterprise</title>
+      <link>http://localhost:53610/tags/enterprise/</link>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/enterprise/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Investment</title>
+      <link>http://localhost:53610/tags/investment/</link>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/investment/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Risk-Management</title>
+      <link>http://localhost:53610/tags/risk-management/</link>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/risk-management/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Zero-Trust</title>
+      <link>http://localhost:53610/tags/zero-trust/</link>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/zero-trust/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Blogging</title>
+      <link>http://localhost:53610/tags/blogging/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/blogging/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Content-Management</title>
+      <link>http://localhost:53610/tags/content-management/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/content-management/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Editorial</title>
+      <link>http://localhost:53610/tags/editorial/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/editorial/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hugo</title>
+      <link>http://localhost:53610/tags/hugo/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/hugo/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Welcome</title>
+      <link>http://localhost:53610/tags/welcome/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:53610/tags/welcome/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

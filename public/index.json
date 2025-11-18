@@ -2,12 +2,12 @@
   "type": "website",
   "title": "GAL-X",
   "description": "A modern editorial blog built with Hugo",
-  "url": "http://localhost:1313/",
+  "url": "http://localhost:53610/",
   "author": "GAL-X",
   "posts": [],
   "meta": {
-    "total_posts": 15,
+    "total_posts": 16,
     "site_title": "GAL-X",
-    "baseURL": "http://localhost:1313/"
+    "baseURL": "http://localhost:53610/"
   }
 }

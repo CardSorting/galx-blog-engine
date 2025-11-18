@@ -141,9 +141,9 @@
           {{ $academic := where .Site.RegularPages ".Params.categories" "intersect" (slice "ai-academic-research") | first 1 }}
           {{ if $academic }}
           <h5 class="font-medium text-gray-900 mb-2">
-            <a href="{{ $academic.RelPermalink }}" class="hover:text-green-600">{{ $academic.Title }}</a>
+            <a href="{{ (index $academic 0).RelPermalink }}" class="hover:text-green-600">{{ (index $academic 0).Title }}</a>
           </h5>
-          <p class="text-sm text-gray-600">{{ $academic.Summary | truncate 100 }}</p>
+          <p class="text-sm text-gray-600">{{ (index $academic 0).Summary | truncate 100 }}</p>
           {{ else }}
           <p class="text-sm text-gray-500 italic">Latest academic insights coming soon...</p>
           {{ end }}

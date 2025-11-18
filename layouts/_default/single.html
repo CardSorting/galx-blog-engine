@@ -9,13 +9,13 @@
   <!-- Hero Section -->
   <header class="relative">
     {{ if .Params.featured_image }}
-    <div class="relative h-96 lg:h-[28rem] overflow-hidden bg-gradient-to-br from-blue-900 to-blue-700">
+    <div class="relative h-64 sm:h-80 md:h-96 lg:h-[28rem] overflow-hidden bg-gradient-to-br from-blue-900 to-blue-700">
       <div class="absolute inset-0 bg-black opacity-40"></div>
       <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
     </div>
     {{ else }}
-    <div class="relative h-48 lg:h-64 overflow-hidden bg-gradient-to-br from-blue-900 to-blue-800">
+    <div class="relative h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden bg-gradient-to-br from-blue-900 to-blue-800">
       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
     </div>
     {{ end }}
@@ -99,6 +99,12 @@
     <!-- Article Actions Bar -->
     <div class="flex items-center justify-between mb-12 p-4 bg-gray-50 rounded-lg">
       <div class="flex items-center space-x-4">
+        <!-- Mobile Table of Contents Toggle -->
+        <button id="toc-toggle" class="lg:hidden text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-white transition-colors" title="Toggle Table of Contents">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+          </svg>
+        </button>
         <button class="text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-white transition-colors print:hidden" title="Print Article">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h8z"></path>
@@ -133,8 +139,42 @@
     </div>
 
     <!-- Article Content -->
-    <div class="lg:flex lg:gap-12">
-      <!-- Table of Contents Sidebar -->
+    <div class="lg:flex lg:gap-12 relative">
+      <!-- Mobile Table of Contents Overlay -->
+      <div id="toc-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden">
+        <div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-lg">
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                </svg>
+                Contents
+              </h3>
+              <button id="toc-close" class="text-gray-400 hover:text-gray-600 p-2 rounded-lg hover:bg-gray-100">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+            <nav id="toc-mobile" class="text-sm space-y-2 max-h-[70vh] overflow-y-auto">
+              <!-- Mobile TOC will be generated here -->
+            </nav>
+            <div class="mt-6 pt-6 border-t border-gray-200">
+              <h4 class="text-sm font-semibold text-gray-900 mb-2">Article Info</h4>
+              <div class="space-y-1 text-xs text-gray-600">
+                <div>Words: {{ .WordCount }}</div>
+                <div>Fuzzy Read: {{ .ReadingTime }} min</div>
+                {{ if .Params.featured_image }}
+                <div>✓ Hero image included</div>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Table of Contents Sidebar -->
       <aside class="hidden lg:block lg:w-64 flex-shrink-0">
         <div class="sticky top-8">
           <div class="bg-gray-50 rounded-lg p-6">
@@ -164,7 +204,7 @@
       </aside>
 
       <!-- Main Content -->
-      <div class="flex-1">
+      <div class="flex-1 min-w-0">
         <div class="prose prose-lg max-w-none">
           {{ .Content }}
         </div>
@@ -189,15 +229,15 @@
 
       <!-- Author Biography -->
       {{ if .Params.authors }}
-      <div class="bg-gray-50 rounded-xl p-6 mb-8">
+      <div class="bg-gray-50 rounded-xl p-4 sm:p-6 mb-8">
         <h3 class="text-lg font-semibold text-gray-900 mb-4">About the Authors</h3>
         <div class="space-y-4">
           {{ range .Params.authors }}
-          <div class="flex items-start space-x-4">
-            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0">
+          <div class="flex flex-col sm:flex-row sm:items-start space-y-3 sm:space-y-0 sm:space-x-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0 mx-auto sm:mx-0">
               {{ slice . 0 1 }}
             </div>
-            <div class="flex-1">
+            <div class="flex-1 text-center sm:text-left">
               <h4 class="font-semibold text-gray-900">{{ . }}</h4>
               <p class="text-sm text-gray-600 mt-1">Senior {{ if strings.Contains . "Dr." }}Research{{ else }}Editorial{{ end }} Contributor at GAL-X, specializing in AI and technology policy analysis.</p>
             </div>
@@ -208,13 +248,13 @@
       {{ end }}
 
       <!-- Newsletter Signup -->
-      <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-8 text-center mb-8">
-        <h3 class="text-2xl font-bold text-gray-900 mb-4">Stay Informed</h3>
-        <p class="text-lg text-gray-600 mb-6">Get the latest insights on AI ecosystem developments delivered to your inbox</p>
+      <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-4 sm:p-6 lg:p-8 text-center mb-8">
+        <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Stay Informed</h3>
+        <p class="text-base sm:text-lg text-gray-600 mb-4 sm:mb-6 px-2">Get the latest insights on AI ecosystem developments delivered to your inbox</p>
         <div class="max-w-md mx-auto">
           <div class="flex flex-col sm:flex-row gap-3">
-            <input type="email" name="EMAIL" placeholder="Enter your email" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
-            <button type="submit" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">Subscribe</button>
+            <input type="email" name="EMAIL" placeholder="Enter your email" class="flex-1 px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base" required>
+            <button type="submit" class="px-4 sm:px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors text-sm sm:text-base whitespace-nowrap">Subscribe</button>
           </div>
           <p class="text-xs text-gray-500 mt-2">Weekly updates • Unsubscribe anytime</p>
         </div>
@@ -324,30 +364,155 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Table of Contents Script -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  // Mobile TOC toggle functionality
+  const tocToggle = document.getElementById('toc-toggle');
+  const tocOverlay = document.getElementById('toc-overlay');
+  const tocClose = document.getElementById('toc-close');
+
+  if (tocToggle && tocOverlay && tocClose) {
+    tocToggle.addEventListener('click', function() {
+      tocOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+
+    tocClose.addEventListener('click', function() {
+      tocOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+
+    // Close on overlay click
+    tocOverlay.addEventListener('click', function(e) {
+      if (e.target === tocOverlay) {
+        tocOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !tocOverlay.classList.contains('hidden')) {
+        tocOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  // Generate TOC content
   const toc = document.getElementById('toc');
+  const tocMobile = document.getElementById('toc-mobile');
   const headings = document.querySelectorAll('article h2, article h3, article h4');
 
-  if (headings.length > 0 && toc) {
+  if (headings.length > 0) {
     headings.forEach((heading, index) => {
       const id = 'heading-' + index;
       heading.id = id;
 
-      const link = document.createElement('a');
-      link.href = '#' + id;
-      link.textContent = heading.textContent;
-      link.className = 'block text-gray-700 hover:text-blue-600 py-1 transition-colors';
+      // Desktop TOC link
+      if (toc) {
+        const link = document.createElement('a');
+        link.href = '#' + id;
+        link.textContent = heading.textContent;
+        link.className = 'block text-gray-700 hover:text-blue-600 py-1 transition-colors';
 
-      // Indent based on heading level
-      if (heading.tagName === 'H3') {
-        link.className += ' ml-4';
-      } else if (heading.tagName === 'H4') {
-        link.className += ' ml-8';
+        // Indent based on heading level
+        if (heading.tagName === 'H3') {
+          link.className += ' ml-4';
+        } else if (heading.tagName === 'H4') {
+          link.className += ' ml-8';
+        }
+
+        toc.appendChild(link);
       }
 
-      toc.appendChild(link);
+      // Mobile TOC link
+      if (tocMobile) {
+        const mobileLink = document.createElement('a');
+        mobileLink.href = '#' + id;
+        mobileLink.textContent = heading.textContent;
+        mobileLink.className = 'block text-gray-700 hover:text-blue-600 py-2 px-2 rounded transition-colors';
+
+        // Indent and styling based on heading level
+        if (heading.tagName === 'H3') {
+          mobileLink.className += ' ml-4 text-sm';
+        } else if (heading.tagName === 'H4') {
+          mobileLink.className += ' ml-8 text-sm';
+        }
+
+        // Close mobile TOC after clicking a link
+        mobileLink.addEventListener('click', function() {
+          if (tocOverlay && !tocOverlay.classList.contains('hidden')) {
+            tocOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+          }
+        });
+
+        tocMobile.appendChild(mobileLink);
+      }
     });
-  } else if (toc) {
-    toc.innerHTML = '<p class="text-sm text-gray-500">No headings found</p>';
+
+    // Highlight active TOC link on scroll
+    let activeLink = null;
+    function updateActiveLink() {
+      const scrollPosition = window.scrollY + 100;
+      let currentActive = null;
+
+      headings.forEach((heading) => {
+        const rect = heading.getBoundingClientRect();
+        const headingTop = window.scrollY + rect.top;
+
+        if (headingTop <= scrollPosition) {
+          currentActive = heading;
+        }
+      });
+
+      if (currentActive) {
+        const currentId = currentActive.id;
+
+        // Update desktop TOC
+        if (toc) {
+          if (activeLink) {
+            const prevLink = toc.querySelector(`a[href="#${activeLink.id}"]`);
+            if (prevLink) prevLink.classList.remove('font-semibold', 'text-blue-600');
+          }
+
+          const newLink = toc.querySelector(`a[href="#${currentId}"]`);
+          if (newLink) {
+            newLink.classList.add('font-semibold', 'text-blue-600');
+            activeLink = currentActive;
+          }
+        }
+
+        // Update mobile TOC
+        if (tocMobile) {
+          const mobilePrevLink = tocMobile.querySelector('.font-semibold');
+          if (mobilePrevLink) mobilePrevLink.classList.remove('font-semibold', 'text-blue-600');
+
+          const mobileNewLink = tocMobile.querySelector(`a[href="#${currentId}"]`);
+          if (mobileNewLink) {
+            mobileNewLink.classList.add('font-semibold', 'text-blue-600');
+          }
+        }
+      }
+    }
+
+    // Throttle scroll events
+    let scrollTimeout;
+    window.addEventListener('scroll', function() {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(updateActiveLink, 100);
+    });
+
+    // Initial update
+    updateActiveLink();
+
+  } else {
+    // No headings found message
+    if (toc) {
+      toc.innerHTML = '<p class="text-sm text-gray-500">No headings found</p>';
+    }
+    if (tocMobile) {
+      tocMobile.innerHTML = '<p class="text-sm text-gray-500">No headings found</p>';
+    }
   }
 });
 </script>

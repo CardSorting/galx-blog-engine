@@ -1,0 +1,12 @@
+{
+  "type": "authors_taxonomy",
+  "title": "{{ .Title }}",
+  "description": "{{ .Description }}",
+  "url": "{{ .Permalink }}",
+  "authors": {{ .Pages | jsonify }},
+  "meta": {
+    "total_authors": {{ len .Pages }},
+    "taxonomy": "authors",
+    "kind": "{{ .Kind }}"
+  }
+}

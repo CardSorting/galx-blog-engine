@@ -2,10 +2,10 @@
   "type": "section",
   "title": "Posts",
   "description": "",
-  "url": "http://localhost:1313/posts/",
+  "url": "http://localhost:53610/posts/",
   "posts": [],
   "meta": {
-    "total_posts": 3,
+    "total_posts": 4,
     "section": "posts",
     "kind": "section"
   }
