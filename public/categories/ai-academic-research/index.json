@@ -1,13 +1,1 @@
-{
-  "type": "taxonomy",
-  "title": "AI Academic Research & Findings",
-  "description": "Latest insights from peer-reviewed AI research, conference papers, and academic breakthroughs. Analysis of methodologies, reproducibility, and real-world implications.",
-  "url": "http://localhost:58603/categories/ai-academic-research/",
-  "taxonomy": "categories",
-  "terms": [{"Date":"2025-11-17T00:00:00Z","Lastmod":"2025-11-17T00:00:00Z","PublishDate":"2025-11-17T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"Analysis of breakthrough research in neural network compression techniques enabling efficient AI deployment at scale, with focus on transformer optimization and mobile inference capabilities.","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"Neural Compression Breakthroughs: Redefining Edge AI Deployment","IsNode":false,"IsPage":true,"Path":"/posts/neural-compression-advances-2025","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],
-  "meta": {
-    "taxonomy_type": "categories",
-    "total_terms": 1,
-    "kind": "term"
-  }
-}
+{"type":"taxonomy","title":"AI Academic Research & Findings","description":"Latest insights from peer-reviewed AI research, conference papers, and academic breakthroughs. Analysis of methodologies, reproducibility, and real-world implications.","url":"https://example.com/categories/ai-academic-research/","taxonomy":"categories","terms":[{"Date":"2025-11-17T00:00:00Z","Lastmod":"2025-11-17T00:00:00Z","PublishDate":"2025-11-17T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"Analysis of breakthrough research in neural network compression techniques enabling efficient AI deployment at scale, with focus on transformer optimization and mobile inference capabilities.","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"Neural Compression Breakthroughs: Redefining Edge AI Deployment","IsNode":false,"IsPage":true,"Path":"/posts/neural-compression-advances-2025","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],"meta":{"taxonomy_type":"categories","total_terms":1,"kind":"term"}}

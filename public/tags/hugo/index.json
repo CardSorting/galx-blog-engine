@@ -1,13 +1,1 @@
-{
-  "type": "taxonomy",
-  "title": "Hugo",
-  "description": "",
-  "url": "http://localhost:58603/tags/hugo/",
-  "taxonomy": "tags",
-  "terms": [{"Date":"2024-01-15T00:00:00Z","Lastmod":"2024-01-15T00:00:00Z","PublishDate":"2024-01-15T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"Introducing GAL-X, an independent technology journalism publication","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"Welcome to the Editorial Blog","IsNode":false,"IsPage":true,"Path":"/posts/welcome-to-the-editorial-blog","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],
-  "meta": {
-    "taxonomy_type": "tags",
-    "total_terms": 1,
-    "kind": "term"
-  }
-}
+{"type":"taxonomy","title":"Hugo","description":"","url":"https://example.com/tags/hugo/","taxonomy":"tags","terms":[{"Date":"2024-01-15T00:00:00Z","Lastmod":"2024-01-15T00:00:00Z","PublishDate":"2024-01-15T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"Introducing GAL-X, an independent technology journalism publication","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"Welcome to the Editorial Blog","IsNode":false,"IsPage":true,"Path":"/posts/welcome-to-the-editorial-blog","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],"meta":{"taxonomy_type":"tags","total_terms":1,"kind":"term"}}

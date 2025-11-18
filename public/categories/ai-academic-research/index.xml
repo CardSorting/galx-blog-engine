@@ -1,19 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>AI Academic Research &amp; Findings on GAL-X</title>
-    <link>http://localhost:58603/categories/ai-academic-research/</link>
-    <description>Recent content in AI Academic Research &amp; Findings on GAL-X</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
-    <lastBuildDate>Mon, 17 Nov 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:58603/categories/ai-academic-research/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Neural Compression Breakthroughs: Redefining Edge AI Deployment</title>
-      <link>http://localhost:58603/posts/neural-compression-advances-2025/</link>
-      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:58603/posts/neural-compression-advances-2025/</guid>
-      <description>&lt;h1 id=&#34;neural-compression-breakthroughs-redefining-edge-ai-deployment&#34;&gt;Neural Compression Breakthroughs: Redefining Edge AI Deployment&lt;/h1&gt;&#xA;&lt;p&gt;Recent research from the 2025 Neural Information Processing Systems (NeurIPS) conference demonstrates significant advancements in neural network compression techniques that promise to dramatically expand the practical deployment of large language models and vision transformers on edge devices.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-deployment-challenge&#34;&gt;The Deployment Challenge&lt;/h2&gt;&#xA;&#xA;&#xA;&#xA;&#xA;&lt;div class=&#34;my-6 p-4 border-l-4 rounded-r-lg bg-yellow-50 border-yellow-200 text-yellow-800&#34;&gt;&#xA;  &lt;div class=&#34;flex items-start&#34;&gt;&#xA;    &lt;div class=&#34;flex-shrink-0 mr-3&#34;&gt;&#xA;      &lt;span class=&#34;text-lg&#34;&gt;⚠️&lt;/span&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;div class=&#34;prose prose-sm max-w-none&#34;&gt;&#xA;      &lt;h3 id=&#34;-critical-issue-alert&#34;&gt;🚨 Critical Issue Alert&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;Current transformer models with billions of parameters create deployment barriers due to excessive computational and memory demands.&lt;/strong&gt;&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI Academic Research &amp; Findings on GAL-X</title><link>https://example.com/categories/ai-academic-research/</link><description>Recent content in AI Academic Research &amp; Findings on GAL-X</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 17 Nov 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/categories/ai-academic-research/index.xml" rel="self" type="application/rss+xml"/><item><title>Neural Compression Breakthroughs: Redefining Edge AI Deployment</title><link>https://example.com/posts/neural-compression-advances-2025/</link><pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate><guid>https://example.com/posts/neural-compression-advances-2025/</guid><description>&lt;h1 id="neural-compression-breakthroughs-redefining-edge-ai-deployment"&gt;Neural Compression Breakthroughs: Redefining Edge AI Deployment&lt;/h1&gt;
+&lt;p&gt;Recent research from the 2025 Neural Information Processing Systems (NeurIPS) conference demonstrates significant advancements in neural network compression techniques that promise to dramatically expand the practical deployment of large language models and vision transformers on edge devices.&lt;/p&gt;
+&lt;h2 id="the-deployment-challenge"&gt;The Deployment Challenge&lt;/h2&gt;
+
+
+
+
+&lt;div class="my-6 p-4 border-l-4 rounded-r-lg bg-yellow-50 border-yellow-200 text-yellow-800"&gt;
+ &lt;div class="flex items-start"&gt;
+ &lt;div class="flex-shrink-0 mr-3"&gt;
+ &lt;span class="text-lg"&gt;⚠️&lt;/span&gt;
+ &lt;/div&gt;
+ &lt;div class="prose prose-sm max-w-none"&gt;
+ &lt;h3 id="-critical-issue-alert"&gt;🚨 Critical Issue Alert&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Current transformer models with billions of parameters create deployment barriers due to excessive computational and memory demands.&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>

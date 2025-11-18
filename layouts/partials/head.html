@@ -100,16 +100,11 @@
 <!-- TailwindCSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- Preload critical CSS for Core Web Vitals -->
-{{ if eq .Site.Params.environment "production" }}
-<link rel="preload" href="{{ "css/main.min.css" | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{{ "css/main.min.css" | relURL }}"></noscript>
-{{ else }}
+<!-- Main CSS - Always use Hugo's resource pipeline -->
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.Permalink }}"
       integrity="{{ if $css.Data.Integrity }}{{ $css.Data.Integrity }}{{ end }}"
       crossorigin="anonymous">
-{{ end }}
 
 <!-- Resource hints for Core Web Vitals -->
 <link rel="dns-prefetch" href="//fonts.gstatic.com">

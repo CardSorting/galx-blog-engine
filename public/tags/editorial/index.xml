@@ -1,19 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Editorial on GAL-X</title>
-    <link>http://localhost:58603/tags/editorial/</link>
-    <description>Recent content in Editorial on GAL-X</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
-    <lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:58603/tags/editorial/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Welcome to the Editorial Blog</title>
-      <link>http://localhost:58603/posts/welcome-to-the-editorial-blog/</link>
-      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:58603/posts/welcome-to-the-editorial-blog/</guid>
-      <description>&lt;h1 id=&#34;welcome-to-gal-x-modern-tech-publishing-excellence&#34;&gt;Welcome to GAL-X: Modern Tech Publishing Excellence&lt;/h1&gt;&#xA;&lt;p&gt;We&amp;rsquo;re thrilled to introduce our comprehensive editorial blog built with Hugo, the world&amp;rsquo;s fastest static site generator. Designed specifically for professional content creators, editorial teams, and modern publishers seeking optimal performance and SEO.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-choose-our-gal-x-platform&#34;&gt;Why Choose Our GAL-X Platform&lt;/h2&gt;&#xA;&lt;p&gt;Our Hugo-powered editorial blog delivers exceptional performance and user experience:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Lightning-Fast Loading&lt;/strong&gt;: Hugo generates static HTML for instant page loads and perfect Core Web Vitals scores&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Advanced SEO Capabilities&lt;/strong&gt;: Comprehensive meta tags, JSON-LD structured data, and OpenGraph integration&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Mobile-First Responsive Design&lt;/strong&gt;: Optimized for all devices with progressive enhancement&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Full Accessibility Compliance&lt;/strong&gt;: WCAG AA standards with semantic HTML and ARIA support&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Modern CSS Framework&lt;/strong&gt;: TailwindCSS utility-first approach for maintainable styling&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;professional-content-management-features&#34;&gt;Professional Content Management Features&lt;/h2&gt;&#xA;&lt;p&gt;Our editorial platform includes enterprise-grade content management:&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Editorial on GAL-X</title><link>https://example.com/tags/editorial/</link><description>Recent content in Editorial on GAL-X</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/tags/editorial/index.xml" rel="self" type="application/rss+xml"/><item><title>Welcome to the Editorial Blog</title><link>https://example.com/posts/welcome-to-the-editorial-blog/</link><pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate><guid>https://example.com/posts/welcome-to-the-editorial-blog/</guid><description>&lt;h1 id="welcome-to-gal-x-modern-tech-publishing-excellence"&gt;Welcome to GAL-X: Modern Tech Publishing Excellence&lt;/h1&gt;
+&lt;p&gt;We&amp;rsquo;re thrilled to introduce our comprehensive editorial blog built with Hugo, the world&amp;rsquo;s fastest static site generator. Designed specifically for professional content creators, editorial teams, and modern publishers seeking optimal performance and SEO.&lt;/p&gt;
+&lt;h2 id="why-choose-our-gal-x-platform"&gt;Why Choose Our GAL-X Platform&lt;/h2&gt;
+&lt;p&gt;Our Hugo-powered editorial blog delivers exceptional performance and user experience:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Lightning-Fast Loading&lt;/strong&gt;: Hugo generates static HTML for instant page loads and perfect Core Web Vitals scores&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Advanced SEO Capabilities&lt;/strong&gt;: Comprehensive meta tags, JSON-LD structured data, and OpenGraph integration&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mobile-First Responsive Design&lt;/strong&gt;: Optimized for all devices with progressive enhancement&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Full Accessibility Compliance&lt;/strong&gt;: WCAG AA standards with semantic HTML and ARIA support&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Modern CSS Framework&lt;/strong&gt;: TailwindCSS utility-first approach for maintainable styling&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="professional-content-management-features"&gt;Professional Content Management Features&lt;/h2&gt;
+&lt;p&gt;Our editorial platform includes enterprise-grade content management:&lt;/p&gt;</description></item></channel></rss>

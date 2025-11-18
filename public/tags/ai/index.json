@@ -1,13 +1,1 @@
-{
-  "type": "taxonomy",
-  "title": "AI",
-  "description": "",
-  "url": "http://localhost:58603/tags/ai/",
-  "taxonomy": "tags",
-  "terms": [{"Date":"2024-03-15T00:00:00Z","Lastmod":"2024-03-15T00:00:00Z","PublishDate":"2024-03-15T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"A comprehensive analysis of evolving AI regulatory frameworks across major jurisdictions and their implications for technology development.","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"AI Regulation: Understanding the Global Landscape","IsNode":false,"IsPage":true,"Path":"/posts/ai-regulation-deep-dive","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],
-  "meta": {
-    "taxonomy_type": "tags",
-    "total_terms": 1,
-    "kind": "term"
-  }
-}
+{"type":"taxonomy","title":"AI","description":"","url":"https://example.com/tags/ai/","taxonomy":"tags","terms":[{"Date":"2024-03-15T00:00:00Z","Lastmod":"2024-03-15T00:00:00Z","PublishDate":"2024-03-15T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"A comprehensive analysis of evolving AI regulatory frameworks across major jurisdictions and their implications for technology development.","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"AI Regulation: Understanding the Global Landscape","IsNode":false,"IsPage":true,"Path":"/posts/ai-regulation-deep-dive","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],"meta":{"taxonomy_type":"tags","total_terms":1,"kind":"term"}}

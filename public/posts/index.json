@@ -1,12 +1,1 @@
-{
-  "type": "section",
-  "title": "Posts",
-  "description": "",
-  "url": "http://localhost:58603/posts/",
-  "posts": [],
-  "meta": {
-    "total_posts": 4,
-    "section": "posts",
-    "kind": "section"
-  }
-}
+{"type":"section","title":"Posts","description":"","url":"https://example.com/posts/","posts":[],"meta":{"total_posts":4,"section":"posts","kind":"section"}}
