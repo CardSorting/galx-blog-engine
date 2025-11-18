@@ -1,1 +1,13 @@
-{"type":"website","title":"GAL-X","description":"A modern editorial blog built with Hugo","url":"https://example.com/","author":"GAL-X","posts":[],"meta":{"total_posts":15,"site_title":"GAL-X","baseURL":"https://example.com/"}}
+{
+  "type": "website",
+  "title": "GAL-X",
+  "description": "A modern editorial blog built with Hugo",
+  "url": "http://localhost:1313/",
+  "author": "GAL-X",
+  "posts": [],
+  "meta": {
+    "total_posts": 15,
+    "site_title": "GAL-X",
+    "baseURL": "http://localhost:1313/"
+  }
+}

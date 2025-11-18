@@ -1,15 +1,1 @@
-{
-  "type": "term",
-  "title": "Policy",
-  "description": "",
-  "url": "http://localhost:1313/categories/policy/",
-  "term": "Policy",
-  "taxonomy": "categories",
-  "posts": [],
-  "meta": {
-    "total_posts": 1,
-    "term_name": "Policy",
-    "taxonomy_type": "categories",
-    "kind": "term"
-  }
-}
+{"type":"term","title":"Policy","description":"","url":"https://example.com/categories/policy/","term":"Policy","taxonomy":"categories","posts":[],"meta":{"total_posts":1,"term_name":"Policy","taxonomy_type":"categories","kind":"term"}}

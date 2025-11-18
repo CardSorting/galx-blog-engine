@@ -1,0 +1,97 @@
+# GAL-X Hugo Blog .gitignore
+# Ignore files that should not be committed to version control
+
+# =============================================================================
+# ENVIRONMENT FILES
+# =============================================================================
+# Environment files containing secrets should never be committed
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# =============================================================================
+# HUGO BUILD OUTPUT
+# =============================================================================
+# Hugo build artifacts
+public/
+resources/_gen/
+
+# Hugo build cache and lock files
+.hugo_build.lock
+.cache/
+
+# =============================================================================
+# DEPENDENCIES
+# =============================================================================
+# Node.js dependencies
+node_modules/
+.npm/
+yarn-error.log
+yarn-debug.log*
+.yarn-integrity
+
+# Go modules (if used)
+vendor/
+
+# =============================================================================
+# DEVELOPMENT TOOLS
+# =============================================================================
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.tmp
+*.bak
+
+# =============================================================================
+# LOGS AND DEBUGGING
+# =============================================================================
+*.log
+debug.txt
+debug.log
+
+# =============================================================================
+# TEMPORARY FILES
+# =============================================================================
+# Temporary and backup files
+*.tmp
+*.temp
+*~
+
+# =============================================================================
+# CI/CD AND DEPLOYMENT
+# =============================================================================
+# Netlify build artifacts
+.netlify/
+
+# Vercel deployment files
+.vercel/
+
+# Firebase deployment files
+.firebase/
+
+# =============================================================================
+# DATABASE FILES
+# =============================================================================
+*.db
+*.sqlite
+
+# =============================================================================
+# SENSITIVE DOCUMENTS
+# =============================================================================
+# Any sensitive documentation not meant for public consumption
+*.secrets.*
+secrets/
