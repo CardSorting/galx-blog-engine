@@ -6,7 +6,7 @@ draft: false
 author: "dr-aisha-patel"
 type: "posts"
 tags: ["AI", "regulation", "policy", "governance", "technology-law"]
-categories: ["Policy", "Technology"]
+categories: ["ecosystem-analysis"]
 ---
 
 # AI Regulation: Navigating the Global Landscape

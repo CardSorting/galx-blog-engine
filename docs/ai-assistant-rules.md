@@ -145,14 +145,20 @@ This document establishes comprehensive rules and guidelines for AI assistants s
 6. **Competitive Positioning**: Contextualize releases within broader AI development landscape
 
 ### AI/Tech Ecosystem Analysis Content
-1. **Trend Identification**: Track paradigm shifts in machine learning approaches and applications
-2. **Investment Patterns**: Analyze capital flows, market consolidation, and strategic partnerships
-3. **Talent Dynamics**: Monitor hiring trends, skill gaps, and educational pipeline changes
-4. **Regulatory Shifts**: Document evolving governance frameworks and compliance requirements
-5. **Geographic Distribution**: Map innovation hubs, regional strengths, and global technology transfers
-6. **Market Maturity Indicators**: Assess industry consolidation, standardization efforts, and commercialization patterns
-7. **Competitive Analysis of Emerging Fields**: Map competitive landscapes in emerging AI domains including multimodal models, embodied AI, neurosymbolic approaches, edge computing AI, and specialized applications
-8. **Major Breakthroughs and Announcements**:
+1. **Trend Identification**: Track paradigm shifts in machine learning approaches, applications, and robotics technologies
+2. **Investment Patterns**: Analyze capital flows, market consolidation, strategic partnerships, and robotics company funding trends
+3. **Talent Dynamics**: Monitor hiring trends across AI/ML and robotics sectors, skill gaps, and educational pipeline changes
+4. **Regulatory Shifts**: Document evolving governance frameworks, compliance requirements, and robotics-specific regulations
+5. **Geographic Distribution**: Map innovation hubs, regional strengths in robotics and AI manufacturing, global technology transfers
+6. **Market Maturity Indicators**: Assess industry consolidation, standardization efforts, commercialization patterns, and robotics market evolution
+7. **Robotics Ecosystem Coverage**:
+   - Track robotics company development and market positioning
+   - Monitor robotics hardware and software platform advancements
+   - Document robotics research breakthroughs and academic innovations
+   - Analyze humanoid robot progress, industrial automation trends, and consumer robotics applications
+   - Cover collaborative robotics (cobots), autonomous systems, and AI-robotics integration insights
+8. **Competitive Analysis of Emerging Fields**: Map competitive landscapes in emerging AI domains including multimodal models, embodied AI, neurosymbolic approaches, edge computing AI, and specialized applications
+9. **Major Breakthroughs and Announcements**:
    - Track industry collaborations and joint research initiatives between companies and academic institutions
    - Monitor acquisitions and strategic partnerships that reshape competitive landscapes
    - Document lab developments from leading research organizations (OpenAI, Google DeepMind, Anthropic, etc.)

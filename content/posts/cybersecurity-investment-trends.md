@@ -6,7 +6,7 @@ draft: false
 author: "marcus-rodriguez"
 type: "posts"
 tags: ["cybersecurity", "investment", "enterprise", "risk-management", "zero-trust"]
-categories: ["Technology", "Business"]
+categories: ["ecosystem-analysis"]
 ---
 
 # Cybersecurity Investment Trends: Enterprise Priorities Shift

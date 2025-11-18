@@ -1,0 +1,15 @@
+{
+  "type": "term",
+  "title": "AI Academic Research & Findings",
+  "description": "Latest insights from peer-reviewed AI research, conference papers, and academic breakthroughs. Analysis of methodologies, reproducibility, and real-world implications.",
+  "url": "http://localhost:1313/categories/ai-academic-research/",
+  "term": "ai-academic-research",
+  "taxonomy": "categories",
+  "posts": [],
+  "meta": {
+    "total_posts": 0,
+    "term_name": "ai-academic-research",
+    "taxonomy_type": "categories",
+    "kind": "term"
+  }
+}

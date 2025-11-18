@@ -6,10 +6,48 @@
           {{ .Site.Title }}
         </a>
       </div>
-      <nav class="hidden lg:flex items-center space-x-12">
+      <nav class="hidden lg:flex items-center space-x-8">
         <a href="{{ .Site.BaseURL }}" class="nav-link">Home</a>
-        <a href="{{ "/posts" | relURL }}" class="nav-link">Stories</a>
-        <a href="{{ "/categories" | relURL }}" class="nav-link">Topics</a>
+
+        <!-- Monitoring Topics Dropdown -->
+        <div class="relative group">
+          <button class="nav-link flex items-center">
+            Topics
+            <svg class="ml-2 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <div class="p-4">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">Monitoring Categories</h3>
+              <div class="space-y-2">
+                <a href="{{ "/categories/ai-startup-landscape" | relURL }}" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-md">
+                  <span class="block font-medium">AI Startup Landscape</span>
+                  <span class="block text-xs text-gray-500">Funding trends, competitive intelligence, founder insights</span>
+                </a>
+                <a href="{{ "/categories/ai-academic-research" | relURL }}" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-md">
+                  <span class="block font-medium">AI Academic Research</span>
+                  <span class="block text-xs text-gray-500">Peer-reviewed findings, breakthroughs, methodologies</span>
+                </a>
+                <a href="{{ "/categories/bleeding-edge-frontier" | relURL }}" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-md">
+                  <span class="block font-medium">Bleeding Edge Frontier</span>
+                  <span class="block text-xs text-gray-500">Latest releases, technical specs, industry impact</span>
+                </a>
+                <a href="{{ "/categories/ecosystem-analysis" | relURL }}" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 rounded-md">
+                  <span class="block font-medium">Ecosystem Analysis</span>
+                  <span class="block text-xs text-gray-500">Trends, investments, robotics innovations</span>
+                </a>
+              </div>
+              <div class="mt-3 pt-3 border-t border-gray-100">
+                <a href="{{ "/categories" | relURL }}" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                  View all categories →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="{{ "/posts" | relURL }}" class="nav-link">Latest Stories</a>
         <a href="{{ "/tags" | relURL }}" class="nav-link">Tags</a>
       </nav>
       <!-- Mobile menu button -->
@@ -31,10 +69,36 @@
     </div>
     <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden lg:hidden mt-6 pb-6 border-t border-gray-100 pt-6">
-      <nav class="flex flex-col space-y-4">
+      <nav class="flex flex-col space-y-6">
         <a href="{{ .Site.BaseURL }}" class="nav-link font-medium">Home</a>
-        <a href="{{ "/posts" | relURL }}" class="nav-link font-medium">Stories</a>
-        <a href="{{ "/categories" | relURL }}" class="nav-link font-medium">Topics</a>
+        <a href="{{ "/posts" | relURL }}" class="nav-link font-medium">Latest Stories</a>
+
+        <!-- Mobile Topics Section -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Monitoring Topics</h3>
+          <div class="pl-4 space-y-2 border-l-2 border-gray-200">
+            <a href="{{ "/categories/ai-startup-landscape" | relURL }}" class="block py-2 text-sm text-gray-600 hover:text-blue-600 font-medium">
+              AI Startup Landscape
+              <span class="block text-xs text-gray-500 mt-1">Funding trends & competitive intelligence</span>
+            </a>
+            <a href="{{ "/categories/ai-academic-research" | relURL }}" class="block py-2 text-sm text-gray-600 hover:text-blue-600 font-medium">
+              AI Academic Research
+              <span class="block text-xs text-gray-500 mt-1">Peer-reviewed findings & breakthroughs</span>
+            </a>
+            <a href="{{ "/categories/bleeding-edge-frontier" | relURL }}" class="block py-2 text-sm text-gray-600 hover:text-blue-600 font-medium">
+              Bleeding Edge Frontier
+              <span class="block text-xs text-gray-500 mt-1">Latest releases & technical specs</span>
+            </a>
+            <a href="{{ "/categories/ecosystem-analysis" | relURL }}" class="block py-2 text-sm text-gray-600 hover:text-blue-600 font-medium">
+              Ecosystem Analysis
+              <span class="block text-xs text-gray-500 mt-1">Trends, investments & robotics</span>
+            </a>
+          </div>
+          <a href="{{ "/categories" | relURL }}" class="text-sm text-blue-600 hover:text-blue-800 font-medium pt-2 block">
+            View all categories →
+          </a>
+        </div>
+
         <a href="{{ "/tags" | relURL }}" class="nav-link font-medium">Tags</a>
       </nav>
     </div>

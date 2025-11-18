@@ -6,7 +6,7 @@ draft: false
 author: "sarah-chen"
 type: "posts"
 tags: ["blogging", "content-management", "hugo", "welcome", "editorial"]
-categories: ["Editorial"]
+categories: ["ecosystem-analysis"]
 ---
 
 # Welcome to GAL-X: Modern Tech Publishing Excellence

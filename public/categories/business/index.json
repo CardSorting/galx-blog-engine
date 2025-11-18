@@ -1,1 +1,15 @@
-{"type":"term","title":"Business","description":"","url":"https://example.com/categories/business/","term":"Business","taxonomy":"categories","posts":[],"meta":{"total_posts":1,"term_name":"Business","taxonomy_type":"categories","kind":"term"}}
+{
+  "type": "term",
+  "title": "Business",
+  "description": "",
+  "url": "http://localhost:1313/categories/business/",
+  "term": "Business",
+  "taxonomy": "categories",
+  "posts": [],
+  "meta": {
+    "total_posts": 1,
+    "term_name": "Business",
+    "taxonomy_type": "categories",
+    "kind": "term"
+  }
+}
