@@ -2,7 +2,7 @@
   "type": "authors_taxonomy",
   "title": "Contributors",
   "description": "Meet the writers, editors, and contributors behind GAL-X's journalism.",
-  "url": "http://localhost:53610/authors/",
+  "url": "http://localhost:1313/authors/",
   "authors": null,
   "meta": {
     "total_authors": 0,

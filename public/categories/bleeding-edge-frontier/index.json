@@ -1,15 +1,13 @@
 {
-  "type": "term",
+  "type": "taxonomy",
   "title": "Bleeding Edge Frontier & AI Releases",
   "description": "Real-time coverage of AI model releases, technical architectures, performance benchmarks, and industry adoption. Analysis of safety measures and competitive positioning.",
-  "url": "http://localhost:53610/categories/bleeding-edge-frontier/",
-  "term": "bleeding-edge-frontier",
+  "url": "http://localhost:1313/categories/bleeding-edge-frontier/",
   "taxonomy": "categories",
-  "posts": [],
+  "terms": null,
   "meta": {
-    "total_posts": 0,
-    "term_name": "bleeding-edge-frontier",
     "taxonomy_type": "categories",
+    "total_terms": 0,
     "kind": "term"
   }
 }

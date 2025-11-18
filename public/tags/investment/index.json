@@ -1,15 +1,13 @@
 {
-  "type": "term",
+  "type": "taxonomy",
   "title": "Investment",
   "description": "",
-  "url": "http://localhost:53610/tags/investment/",
-  "term": "investment",
+  "url": "http://localhost:1313/tags/investment/",
   "taxonomy": "tags",
-  "posts": [],
+  "terms": [{"Date":"2024-02-28T00:00:00Z","Lastmod":"2024-02-28T00:00:00Z","PublishDate":"2024-02-28T00:00:00Z","ExpiryDate":"0001-01-01T00:00:00Z","Aliases":null,"BundleType":"","Description":"Analysis of 2024 cybersecurity spending patterns and emerging investment priorities in enterprise risk management.","Draft":false,"IsHome":false,"Keywords":null,"Kind":"page","Layout":"","LinkTitle":"Cybersecurity Investment Trends: Enterprise Priorities Shift","IsNode":false,"IsPage":true,"Path":"/posts/cybersecurity-investment-trends","Slug":"","Lang":"en","IsSection":false,"Section":"posts","Sitemap":{"ChangeFreq":"","Priority":-1,"Filename":"sitemap.xml","Disable":false},"Type":"posts","Weight":0}],
   "meta": {
-    "total_posts": 1,
-    "term_name": "investment",
     "taxonomy_type": "tags",
+    "total_terms": 1,
     "kind": "term"
   }
 }

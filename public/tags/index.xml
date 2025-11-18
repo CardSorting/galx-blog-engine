@@ -2,157 +2,157 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on GAL-X</title>
-    <link>http://localhost:53610/tags/</link>
+    <link>http://localhost:1313/tags/</link>
     <description>Recent content in Tags on GAL-X</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Mon, 17 Nov 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:53610/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Compression</title>
-      <link>http://localhost:53610/tags/compression/</link>
+      <link>http://localhost:1313/tags/compression/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/compression/</guid>
+      <guid>http://localhost:1313/tags/compression/</guid>
       <description></description>
     </item>
     <item>
       <title>Edge-Ai</title>
-      <link>http://localhost:53610/tags/edge-ai/</link>
+      <link>http://localhost:1313/tags/edge-ai/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/edge-ai/</guid>
+      <guid>http://localhost:1313/tags/edge-ai/</guid>
       <description></description>
     </item>
     <item>
       <title>Efficiency</title>
-      <link>http://localhost:53610/tags/efficiency/</link>
+      <link>http://localhost:1313/tags/efficiency/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/efficiency/</guid>
+      <guid>http://localhost:1313/tags/efficiency/</guid>
       <description></description>
     </item>
     <item>
       <title>Mobile-Inference</title>
-      <link>http://localhost:53610/tags/mobile-inference/</link>
+      <link>http://localhost:1313/tags/mobile-inference/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/mobile-inference/</guid>
+      <guid>http://localhost:1313/tags/mobile-inference/</guid>
       <description></description>
     </item>
     <item>
       <title>Neural-Networks</title>
-      <link>http://localhost:53610/tags/neural-networks/</link>
+      <link>http://localhost:1313/tags/neural-networks/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/neural-networks/</guid>
+      <guid>http://localhost:1313/tags/neural-networks/</guid>
       <description></description>
     </item>
     <item>
       <title>Transformers</title>
-      <link>http://localhost:53610/tags/transformers/</link>
+      <link>http://localhost:1313/tags/transformers/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/transformers/</guid>
+      <guid>http://localhost:1313/tags/transformers/</guid>
       <description></description>
     </item>
     <item>
       <title>AI</title>
-      <link>http://localhost:53610/tags/ai/</link>
+      <link>http://localhost:1313/tags/ai/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/ai/</guid>
+      <guid>http://localhost:1313/tags/ai/</guid>
       <description></description>
     </item>
     <item>
       <title>Governance</title>
-      <link>http://localhost:53610/tags/governance/</link>
+      <link>http://localhost:1313/tags/governance/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/governance/</guid>
+      <guid>http://localhost:1313/tags/governance/</guid>
       <description></description>
     </item>
     <item>
       <title>Policy</title>
-      <link>http://localhost:53610/tags/policy/</link>
+      <link>http://localhost:1313/tags/policy/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/policy/</guid>
+      <guid>http://localhost:1313/tags/policy/</guid>
       <description></description>
     </item>
     <item>
       <title>Regulation</title>
-      <link>http://localhost:53610/tags/regulation/</link>
+      <link>http://localhost:1313/tags/regulation/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/regulation/</guid>
+      <guid>http://localhost:1313/tags/regulation/</guid>
       <description></description>
     </item>
     <item>
       <title>Technology-Law</title>
-      <link>http://localhost:53610/tags/technology-law/</link>
+      <link>http://localhost:1313/tags/technology-law/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/technology-law/</guid>
+      <guid>http://localhost:1313/tags/technology-law/</guid>
       <description></description>
     </item>
     <item>
       <title>Cybersecurity</title>
-      <link>http://localhost:53610/tags/cybersecurity/</link>
+      <link>http://localhost:1313/tags/cybersecurity/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/cybersecurity/</guid>
+      <guid>http://localhost:1313/tags/cybersecurity/</guid>
       <description></description>
     </item>
     <item>
       <title>Enterprise</title>
-      <link>http://localhost:53610/tags/enterprise/</link>
+      <link>http://localhost:1313/tags/enterprise/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/enterprise/</guid>
+      <guid>http://localhost:1313/tags/enterprise/</guid>
       <description></description>
     </item>
     <item>
       <title>Investment</title>
-      <link>http://localhost:53610/tags/investment/</link>
+      <link>http://localhost:1313/tags/investment/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/investment/</guid>
+      <guid>http://localhost:1313/tags/investment/</guid>
       <description></description>
     </item>
     <item>
       <title>Risk-Management</title>
-      <link>http://localhost:53610/tags/risk-management/</link>
+      <link>http://localhost:1313/tags/risk-management/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/risk-management/</guid>
+      <guid>http://localhost:1313/tags/risk-management/</guid>
       <description></description>
     </item>
     <item>
       <title>Zero-Trust</title>
-      <link>http://localhost:53610/tags/zero-trust/</link>
+      <link>http://localhost:1313/tags/zero-trust/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/zero-trust/</guid>
+      <guid>http://localhost:1313/tags/zero-trust/</guid>
       <description></description>
     </item>
     <item>
       <title>Blogging</title>
-      <link>http://localhost:53610/tags/blogging/</link>
+      <link>http://localhost:1313/tags/blogging/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/blogging/</guid>
+      <guid>http://localhost:1313/tags/blogging/</guid>
       <description></description>
     </item>
     <item>
       <title>Content-Management</title>
-      <link>http://localhost:53610/tags/content-management/</link>
+      <link>http://localhost:1313/tags/content-management/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/content-management/</guid>
+      <guid>http://localhost:1313/tags/content-management/</guid>
       <description></description>
     </item>
     <item>
       <title>Editorial</title>
-      <link>http://localhost:53610/tags/editorial/</link>
+      <link>http://localhost:1313/tags/editorial/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/editorial/</guid>
+      <guid>http://localhost:1313/tags/editorial/</guid>
       <description></description>
     </item>
     <item>
       <title>Hugo</title>
-      <link>http://localhost:53610/tags/hugo/</link>
+      <link>http://localhost:1313/tags/hugo/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/hugo/</guid>
+      <guid>http://localhost:1313/tags/hugo/</guid>
       <description></description>
     </item>
     <item>
       <title>Welcome</title>
-      <link>http://localhost:53610/tags/welcome/</link>
+      <link>http://localhost:1313/tags/welcome/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/tags/welcome/</guid>
+      <guid>http://localhost:1313/tags/welcome/</guid>
       <description></description>
     </item>
   </channel>

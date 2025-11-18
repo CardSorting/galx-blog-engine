@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Policy on GAL-X</title>
-    <link>http://localhost:53610/tags/policy/</link>
+    <link>http://localhost:1313/tags/policy/</link>
     <description>Recent content in Policy on GAL-X</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Fri, 15 Mar 2024 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:53610/tags/policy/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/policy/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AI Regulation: Understanding the Global Landscape</title>
-      <link>http://localhost:53610/posts/ai-regulation-deep-dive/</link>
+      <link>http://localhost:1313/posts/ai-regulation-deep-dive/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/posts/ai-regulation-deep-dive/</guid>
+      <guid>http://localhost:1313/posts/ai-regulation-deep-dive/</guid>
       <description>&lt;h1 id=&#34;ai-regulation-navigating-the-global-landscape&#34;&gt;AI Regulation: Navigating the Global Landscape&lt;/h1&gt;&#xA;&lt;p&gt;Artificial intelligence stands at a crossroads where technological innovation meets unprecedented regulatory scrutiny. As AI systems become increasingly sophisticated and integrated into critical infrastructure, governments worldwide are developing comprehensive frameworks to balance innovation with safety, ethics, and accountability.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-regulatory-imperative&#34;&gt;The Regulatory Imperative&lt;/h2&gt;&#xA;&lt;p&gt;The rapid advancement of AI technologies has outpaced traditional regulatory frameworks. From generative models that create human-like content to autonomous systems making real-time decisions, AI presents unique challenges that existing regulations weren&amp;rsquo;t designed to address.&lt;/p&gt;</description>
     </item>
   </channel>

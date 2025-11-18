@@ -11,7 +11,7 @@ min_version = "0.100.0"
 
 # Site metadata
 [params]
-  description = "A modern editorial blog built with Hugo"
+  description = "We deliver compelling editorial content that informs, inspires, and engages our global audience through professional journalism and expert insights."
   author = "GAL-X Team"
   showReadingTime = true
   showWordCount = true

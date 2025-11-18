@@ -2,38 +2,38 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Posts on GAL-X</title>
-    <link>http://localhost:53610/posts/</link>
+    <link>http://localhost:1313/posts/</link>
     <description>Recent content in Posts on GAL-X</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Mon, 17 Nov 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:53610/posts/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Neural Compression Breakthroughs: Redefining Edge AI Deployment</title>
-      <link>http://localhost:53610/posts/neural-compression-advances-2025/</link>
+      <link>http://localhost:1313/posts/neural-compression-advances-2025/</link>
       <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/posts/neural-compression-advances-2025/</guid>
+      <guid>http://localhost:1313/posts/neural-compression-advances-2025/</guid>
       <description>&lt;h1 id=&#34;neural-compression-breakthroughs-redefining-edge-ai-deployment&#34;&gt;Neural Compression Breakthroughs: Redefining Edge AI Deployment&lt;/h1&gt;&#xA;&lt;p&gt;Recent research from the 2025 Neural Information Processing Systems (NeurIPS) conference demonstrates significant advancements in neural network compression techniques that promise to dramatically expand the practical deployment of large language models and vision transformers on edge devices.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-deployment-challenge&#34;&gt;The Deployment Challenge&lt;/h2&gt;&#xA;&#xA;&#xA;&#xA;&#xA;&lt;div class=&#34;my-6 p-4 border-l-4 rounded-r-lg bg-yellow-50 border-yellow-200 text-yellow-800&#34;&gt;&#xA;  &lt;div class=&#34;flex items-start&#34;&gt;&#xA;    &lt;div class=&#34;flex-shrink-0 mr-3&#34;&gt;&#xA;      &lt;span class=&#34;text-lg&#34;&gt;⚠️&lt;/span&gt;&#xA;    &lt;/div&gt;&#xA;    &lt;div class=&#34;prose prose-sm max-w-none&#34;&gt;&#xA;      &lt;h3 id=&#34;-critical-issue-alert&#34;&gt;🚨 Critical Issue Alert&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;Current transformer models with billions of parameters create deployment barriers due to excessive computational and memory demands.&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>AI Regulation: Understanding the Global Landscape</title>
-      <link>http://localhost:53610/posts/ai-regulation-deep-dive/</link>
+      <link>http://localhost:1313/posts/ai-regulation-deep-dive/</link>
       <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/posts/ai-regulation-deep-dive/</guid>
+      <guid>http://localhost:1313/posts/ai-regulation-deep-dive/</guid>
       <description>&lt;h1 id=&#34;ai-regulation-navigating-the-global-landscape&#34;&gt;AI Regulation: Navigating the Global Landscape&lt;/h1&gt;&#xA;&lt;p&gt;Artificial intelligence stands at a crossroads where technological innovation meets unprecedented regulatory scrutiny. As AI systems become increasingly sophisticated and integrated into critical infrastructure, governments worldwide are developing comprehensive frameworks to balance innovation with safety, ethics, and accountability.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-regulatory-imperative&#34;&gt;The Regulatory Imperative&lt;/h2&gt;&#xA;&lt;p&gt;The rapid advancement of AI technologies has outpaced traditional regulatory frameworks. From generative models that create human-like content to autonomous systems making real-time decisions, AI presents unique challenges that existing regulations weren&amp;rsquo;t designed to address.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Cybersecurity Investment Trends: Enterprise Priorities Shift</title>
-      <link>http://localhost:53610/posts/cybersecurity-investment-trends/</link>
+      <link>http://localhost:1313/posts/cybersecurity-investment-trends/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/posts/cybersecurity-investment-trends/</guid>
+      <guid>http://localhost:1313/posts/cybersecurity-investment-trends/</guid>
       <description>&lt;h1 id=&#34;cybersecurity-investment-trends-enterprise-priorities-shift&#34;&gt;Cybersecurity Investment Trends: Enterprise Priorities Shift&lt;/h1&gt;&#xA;&lt;p&gt;The cybersecurity investment landscape is undergoing a fundamental transformation as enterprises recalibrate their security strategies in response to evolving threats and changing regulatory requirements. With cyber attacks becoming increasingly sophisticated and regulated, organizations are shifting from reactive to proactive security investments.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-investment-context&#34;&gt;The Investment Context&lt;/h2&gt;&#xA;&lt;p&gt;Enterprise cybersecurity spending reached record levels in 2024, with global investments exceeding $150 billion annually. This represents a 30% increase from 2022 levels, driven by several converging factors:&lt;/p&gt;</description>
     </item>
     <item>
       <title>Welcome to the Editorial Blog</title>
-      <link>http://localhost:53610/posts/welcome-to-the-editorial-blog/</link>
+      <link>http://localhost:1313/posts/welcome-to-the-editorial-blog/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/posts/welcome-to-the-editorial-blog/</guid>
+      <guid>http://localhost:1313/posts/welcome-to-the-editorial-blog/</guid>
       <description>&lt;h1 id=&#34;welcome-to-gal-x-modern-tech-publishing-excellence&#34;&gt;Welcome to GAL-X: Modern Tech Publishing Excellence&lt;/h1&gt;&#xA;&lt;p&gt;We&amp;rsquo;re thrilled to introduce our comprehensive editorial blog built with Hugo, the world&amp;rsquo;s fastest static site generator. Designed specifically for professional content creators, editorial teams, and modern publishers seeking optimal performance and SEO.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-choose-our-gal-x-platform&#34;&gt;Why Choose Our GAL-X Platform&lt;/h2&gt;&#xA;&lt;p&gt;Our Hugo-powered editorial blog delivers exceptional performance and user experience:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Lightning-Fast Loading&lt;/strong&gt;: Hugo generates static HTML for instant page loads and perfect Core Web Vitals scores&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Advanced SEO Capabilities&lt;/strong&gt;: Comprehensive meta tags, JSON-LD structured data, and OpenGraph integration&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Mobile-First Responsive Design&lt;/strong&gt;: Optimized for all devices with progressive enhancement&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Full Accessibility Compliance&lt;/strong&gt;: WCAG AA standards with semantic HTML and ARIA support&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Modern CSS Framework&lt;/strong&gt;: TailwindCSS utility-first approach for maintainable styling&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;professional-content-management-features&#34;&gt;Professional Content Management Features&lt;/h2&gt;&#xA;&lt;p&gt;Our editorial platform includes enterprise-grade content management:&lt;/p&gt;</description>
     </item>
   </channel>

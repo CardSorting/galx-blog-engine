@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Investment on GAL-X</title>
-    <link>http://localhost:53610/tags/investment/</link>
+    <link>http://localhost:1313/tags/investment/</link>
     <description>Recent content in Investment on GAL-X</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Wed, 28 Feb 2024 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:53610/tags/investment/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/investment/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Cybersecurity Investment Trends: Enterprise Priorities Shift</title>
-      <link>http://localhost:53610/posts/cybersecurity-investment-trends/</link>
+      <link>http://localhost:1313/posts/cybersecurity-investment-trends/</link>
       <pubDate>Wed, 28 Feb 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53610/posts/cybersecurity-investment-trends/</guid>
+      <guid>http://localhost:1313/posts/cybersecurity-investment-trends/</guid>
       <description>&lt;h1 id=&#34;cybersecurity-investment-trends-enterprise-priorities-shift&#34;&gt;Cybersecurity Investment Trends: Enterprise Priorities Shift&lt;/h1&gt;&#xA;&lt;p&gt;The cybersecurity investment landscape is undergoing a fundamental transformation as enterprises recalibrate their security strategies in response to evolving threats and changing regulatory requirements. With cyber attacks becoming increasingly sophisticated and regulated, organizations are shifting from reactive to proactive security investments.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-investment-context&#34;&gt;The Investment Context&lt;/h2&gt;&#xA;&lt;p&gt;Enterprise cybersecurity spending reached record levels in 2024, with global investments exceeding $150 billion annually. This represents a 30% increase from 2022 levels, driven by several converging factors:&lt;/p&gt;</description>
     </item>
   </channel>
